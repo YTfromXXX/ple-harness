@@ -46,8 +46,14 @@ import taskbridge
 HERE = pathlib.Path(__file__).resolve().parent
 # npm ci, from package-lock.json
 PI = shutil.which("pi") or str(HERE / "node_modules" / ".bin" / "pi")
-# pi's --thinking level: off, minimal, low, medium, high, xhigh or max
-THINKING = "high"  # Gemini models: highest level per the kit samples; use "max" for Claude
+# pi's --thinking level: off, minimal, low, medium, high, xhigh or max.
+# Chosen per model family by thinking_level(); PLE_THINKING overrides it.
+THINKING_BY_FAMILY = (
+    ("claude", "max"),
+    ("gemini", "high"),  # highest level the kit samples use for Gemini
+    ("gemma", "medium"),
+)
+THINKING_DEFAULT = "medium"
 # stop pi this long before the deadline (less on short tasks) so its answer
 # arrives
 STOP_BEFORE_SEC = 90
@@ -67,9 +73,39 @@ NOTE = (
     " container, whose working directory is {workdir}; it has no internet"
     " access. Read the whole instruction and the files it points to, put every"
     " deliverable exactly where and in the format the instruction asks, and"
-    " check what you wrote. When you are done, reply with a short summary of"
-    " what you delivered and where."
+    " check what you wrote.\n"
+    "Before you finish, run this self-check:\n"
+    "1. Deliverables: list every path and format the instruction names and"
+    " confirm each file exists and parses (open JSON/CSV/YAML you wrote).\n"
+    "2. Units: state the unit of every number you deliver and convert inputs"
+    " to one consistent system before calculating.\n"
+    "3. Codes and limits: when the instruction or its files cite a standard,"
+    " clause or limit, quote the value you used and show the check against it.\n"
+    "4. Recompute: verify key results a second way (script, hand check or"
+    " bound) and fix any mismatch.\n"
+    "5. Time: deliver a complete, checked answer early and refine it only"
+    " while time remains; never leave a deliverable half written.\n"
+    "When you are done, reply with a short summary of what you delivered and"
+    " where, and any assumption you had to make."
 )
+
+
+def thinking_level(model: str) -> str:
+  """Returns pi's --thinking level for `model`.
+
+  Args:
+    model: Model identifier string.
+
+  Returns:
+    `PLE_THINKING` when set, else the level for the model's family.
+  """
+  if os.environ.get("PLE_THINKING"):
+    return os.environ["PLE_THINKING"]
+  name = model.lower()
+  for family, level in THINKING_BY_FAMILY:
+    if family in name:
+      return level
+  return THINKING_DEFAULT
 
 
 def provider() -> tuple[str, dict[str, Any]]:
@@ -280,7 +316,7 @@ async def solve(session: taskbridge.Session) -> str:
           "--model",
           model,
           "--thinking",
-          THINKING,
+          thinking_level(model),
           "--append-system-prompt",
           NOTE.format(workdir=session.workdir),
       ]

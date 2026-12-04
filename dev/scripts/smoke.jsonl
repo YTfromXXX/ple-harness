@@ -1,0 +1,5 @@
+# Smoke script: look around, write one deliverable, verify it, finish.
+{"tool": "bash", "args": {"command": "cd {workdir} && ls -la"}}
+{"tool": "write", "args": {"path": "{workdir}/mock_result.json", "content": "{\"status\": \"mock\", \"unit\": \"kW\", \"value\": 0}\n"}}
+{"tool": "bash", "args": {"command": "python3 -m json.tool {workdir}/mock_result.json"}}
+{"text": "Delivered {workdir}/mock_result.json (mock values, unit kW). Self-check: file exists and parses."}

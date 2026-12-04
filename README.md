@@ -8,14 +8,16 @@ Built from the official [submission template](https://github.com/physical-engine
 | Setting | Value |
 |---|---|
 | `model_api` | `google-cloud/gemini-3.8-flash` (change in `submission.yaml`) |
-| Pi thinking level | `high` (`THINKING` in `harness.py`) |
+| Pi thinking level | per model family: Claude `max`, Gemini `high`, other `medium` (`thinking_level()`; override with `PLE_THINKING`) |
+| Prompt | `NOTE` + five-step self-check (deliverables, units, code clauses, recompute, time) |
 
 ## Status
 
 - [x] Repository structure: `submission.yaml`, `serve.py`, `harness.py`, `taskbridge.py`, `task-tools.ts`, `LICENSE`
 - [ ] `artifacts/` — generate with **this** harness (the template's own dev-set run is intentionally not included)
 - [ ] `kit check` and `kit artifacts` pass
-- [ ] Kaggle Writeup (≤ 2,000 words, 3 figures)
+- [ ] Kaggle Writeup (≤ 2,000 words, 3 figures) — draft in `writeup/WRITEUP.md`
+- [x] Offline virtual model for harness tests (`dev/`)
 
 ## Reproduce
 
@@ -28,6 +30,17 @@ uv run python -m kit artifacts ../ple-harness
 ```
 
 A `google-cloud/<id>` model needs the local model proxy (`docs/models.md` in the kit).
+
+## Offline virtual model (`dev/`)
+
+`dev/mock_model.py` is a scripted, OpenAI-compatible model server (standard library only).
+It replays `dev/scripts/*.jsonl` turns so the harness loop can be tested without a real model or cost.
+
+```bash
+python dev/mock_model.py --port 8900 --script dev/scripts/smoke.jsonl
+MODEL_BASE_URL=http://127.0.0.1:8900/v1 MODEL_API_KEY=dummy MODEL_NAME=mock-engineer python serve.py
+python -m pytest dev -q
+```
 
 ## Keys
 
@@ -45,3 +58,5 @@ outside the repository and pass them with `--env-file`.
 | `taskbridge.py` | Competition protocol (from the kit) |
 | `package.json`, `package-lock.json` | Pi 1.1.0, pinned |
 | `AGENTS.md` | Full competition rules for coding agents |
+| `dev/` | Scripted mock model + tests |
+| `writeup/WRITEUP.md` | Stage 1 Writeup draft (numbers filled only from real runs) |
