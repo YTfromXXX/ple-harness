@@ -42,6 +42,19 @@ MODEL_BASE_URL=http://127.0.0.1:8900/v1 MODEL_API_KEY=dummy MODEL_NAME=mock-engi
 python -m pytest dev -q
 ```
 
+## Writeup figures (`analysis/`)
+
+Figures 2 and 3 are generated only from real `eval/run.py` results:
+
+```bash
+python analysis/figures.py fig2 high=runs/<a>/results.json max=runs/<b>/results.json --x tokens
+python analysis/figures.py tags-template runs/<a>/results.json > analysis/failure_tags.csv
+python analysis/figures.py fig3 runs/<a>/results.json
+```
+
+`--x cost` needs the official Model Garden prices in `analysis/prices.json`.
+The tests (`analysis/test_figures.py`) use synthetic results only.
+
 ## Keys
 
 This repository is public. Do **not** commit `.env` or any API key here; keep local keys

@@ -1,0 +1,4 @@
+{
+  "_note": "USD per million tokens, from the official pages the competition names: https://cloud.google.com/model-garden/pricing and https://cloud.google.com/model-garden/partner-models/pricing. Fill a value only from those pages and record as_of. null = unknown, and fig2 --x cost refuses that model.",
+  "google-cloud/gemini-3.8-flash": {"input_per_mtok": null, "cache_read_per_mtok": null, "output_per_mtok": null, "as_of": null}
+}

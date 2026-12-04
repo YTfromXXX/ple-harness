@@ -20,6 +20,8 @@ project unless a line says PLE.
     on 3.8-flash and gemma.
   - Hugging Face dataset (`task_cards.jsonl`): 401, even after accepting the
     dataset terms. The token itself is not accepted (whoami also returns 401).
+- Figures 2 and 3: `analysis/figures.py` (standard library, SVG) and 8 tests
+  on synthetic results. No figure has been made from real data yet.
 - The local LiteLLM proxy (port 4000) was stopped by its time limit. Restart
   it when dev runs resume.
 
