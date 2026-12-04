@@ -79,9 +79,14 @@ Candidates we have not implemented or measured yet:
   with the summary the agent gives.
 - A "names match" pass for task files that use two vocabularies for one thing.
 
-Figure 1 — architecture: `writeup/fig1_architecture.svg` `[TBD]`
-(evaluator → serve.py → harness.py → Pi → task-tools.ts → taskbridge relay →
-task container / MCP servers).
+![Figure 1 — ple-harness architecture](fig1_architecture.png)
+
+*Figure 1.* The evaluator and `serve.py` speak the serve protocol over one
+WebSocket. `harness.py` runs Pi once per task. Pi's tools reach the task
+container through `task-tools.ts` and the local `taskbridge.Relay`, and Pi
+calls the model endpoint the evaluator sets. Orange marks what this harness
+adds to the official template: the self-check prompt, the per-family
+thinking level and the offline mock model.
 
 ## 3. Cross-model (15)
 
@@ -128,6 +133,6 @@ Full dev run: see the official kit's `kit check` and `eval/run.py`
 ---
 
 ### Figure checklist
-- [ ] Fig 1 architecture diagram
+- [x] Fig 1 architecture diagram (`fig1_architecture.svg`, PNG at 3200×1800 for upload)
 - [ ] Fig 2 score-vs-cost plot (from `artifacts/`)
 - [ ] Fig 3 dev failure breakdown (from grader logs)

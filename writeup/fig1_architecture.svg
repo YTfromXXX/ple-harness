@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="ple-harness architecture: the PLE evaluator talks to serve.py over a WebSocket; harness.py runs the Pi agent, whose tools reach the task container through a local HTTP relay; Pi calls the model endpoint set by the evaluator, or a scripted mock model offline.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9480f"/></marker>
+    <style>
+      .t{font-size:20px;font-weight:700;fill:#1f2933}
+      .h{font-size:17px;font-weight:700;fill:#1f2933}
+      .b{font-size:14px;fill:#334e68}
+      .m{font-size:13px;fill:#334e68;font-family:"IBM Plex Mono",Menlo,Consolas,monospace}
+      .o{font-size:14px;fill:#d9480f;font-weight:700}
+      .l{font-size:13px;fill:#1f2933}
+      .box{fill:#ffffff;stroke:#1f2933;stroke-width:1.5}
+      .zone{fill:#f0f4f8;stroke:#829ab1;stroke-width:1.5}
+      .ours{fill:#fff4e6;stroke:#d9480f;stroke-width:2}
+      .ln{stroke:#1f2933;stroke-width:2;fill:none}
+      .lo{stroke:#d9480f;stroke-width:2;fill:none;stroke-dasharray:7 5}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text x="40" y="38" class="t">Figure 1 — ple-harness architecture</text>
+  <text x="1560" y="38" class="b" text-anchor="end">orange = added by this harness on top of the official template</text>
+
+  <!-- evaluator -->
+  <rect x="40" y="70" width="300" height="790" rx="10" class="zone"/>
+  <text x="60" y="102" class="h">PLE evaluator</text>
+  <text x="60" y="124" class="b">kit eval / Kaggle Stage 2</text>
+  <rect x="62" y="150" width="256" height="200" rx="8" class="box"/>
+  <text x="80" y="178" class="h">Task container</text>
+  <text x="80" y="204" class="b">instruction + input files</text>
+  <text x="80" y="226" class="b">working directory, no internet</text>
+  <text x="80" y="248" class="b">runs exec / file requests</text>
+  <text x="80" y="270" class="b">deliverables land here</text>
+  <rect x="62" y="380" width="256" height="110" rx="8" class="box"/>
+  <text x="80" y="408" class="h">MCP servers</text>
+  <text x="80" y="434" class="b">per task, reached via</text>
+  <text x="80" y="456" class="b">the "http" message</text>
+  <rect x="62" y="520" width="256" height="170" rx="8" class="box"/>
+  <text x="80" y="548" class="h">Grading</text>
+  <text x="80" y="574" class="b">graders read the files and</text>
+  <text x="80" y="596" class="b">the final message</text>
+  <text x="80" y="622" class="b">usage tokens → cost</text>
+  <text x="80" y="648" class="b">score / cost Pareto frontier</text>
+  <text x="80" y="670" class="b">(56 hidden tasks × 3 runs)</text>
+
+  <!-- websocket -->
+  <text x="356" y="160" class="l" font-weight="700">WebSocket</text>
+  <text x="356" y="200" class="m">task → … → done</text>
+  <text x="356" y="220" class="m">exec · read_file</text>
+  <text x="356" y="240" class="m">write_file · http</text>
+  <text x="356" y="260" class="m">  ⇄ result</text>
+  <text x="356" y="280" class="m">log · usage</text>
+
+  <!-- serve container -->
+  <rect x="520" y="70" width="740" height="790" rx="10" class="zone"/>
+  <text x="540" y="100" class="h">Serve container — this repository</text>
+  <rect x="550" y="120" width="340" height="110" rx="8" class="box"/>
+  <text x="568" y="148" class="h">serve.py</text>
+  <text x="568" y="172" class="m">taskbridge.run(harness.solve)</text>
+  <text x="568" y="196" class="b">one Session per task on $PORT</text>
+  <text x="568" y="216" class="b">Session.request() ⇄ evaluator</text>
+
+  <path d="M720 230 V266" class="ln" marker-end="url(#a)"/>
+  <text x="730" y="254" class="l">solve(session)</text>
+
+  <rect x="550" y="270" width="680" height="150" rx="8" class="box"/>
+  <text x="568" y="298" class="h">harness.py · solve()</text>
+  <text x="568" y="324" class="b">configure(): models.json (provider chosen by env) · settings.json (6 retries) · mcp.json → Relay</text>
+  <text x="568" y="348" class="b">Run.on_event(): last reply → final message · tokens → session.usage · tool calls → session.log</text>
+  <text x="568" y="372" class="b">stops Pi 90 s before the deadline so the answer still arrives</text>
+  <rect x="560" y="384" width="660" height="28" rx="5" class="ours"/>
+  <text x="572" y="403" class="o">thinking_level(): claude max · gemini high · other medium · PLE_THINKING overrides</text>
+
+  <path d="M800 420 V456" class="ln" marker-end="url(#a)"/>
+  <text x="810" y="444" class="l">spawn pi · instruction on stdin</text>
+  <path d="M640 456 V424" class="ln" marker-end="url(#a)"/>
+  <text x="632" y="444" class="l" text-anchor="end">JSON events</text>
+
+  <rect x="550" y="460" width="400" height="210" rx="8" class="box"/>
+  <text x="568" y="488" class="h">Pi coding agent 1.1.0</text>
+  <text x="568" y="512" class="m">--print --mode json --no-session</text>
+  <text x="568" y="536" class="b">agent loop: model calls, tool use,</text>
+  <text x="568" y="558" class="b">retries, context compaction</text>
+  <rect x="560" y="574" width="380" height="84" rx="5" class="ours"/>
+  <text x="572" y="596" class="o">--append-system-prompt</text>
+  <text x="572" y="618" class="o">NOTE + five-step self-check</text>
+  <text x="572" y="640" class="o">(see strip below)</text>
+
+  <path d="M950 505 H976" class="ln" marker-end="url(#a)"/>
+  <rect x="980" y="460" width="250" height="90" rx="8" class="box"/>
+  <text x="998" y="488" class="h">task-tools.ts</text>
+  <text x="998" y="512" class="b">read · write · edit · bash</text>
+  <text x="998" y="534" class="b">act on the task container</text>
+  <path d="M1105 550 V576" class="ln" marker-end="url(#a)"/>
+  <rect x="980" y="580" width="250" height="100" rx="8" class="box"/>
+  <text x="998" y="608" class="h">taskbridge.Relay</text>
+  <text x="998" y="628" class="m">127.0.0.1 HTTP</text>
+  <text x="998" y="648" class="m">/exec /read_file</text>
+  <text x="998" y="668" class="m">/write_file /mcp/&lt;name&gt;</text>
+  <path d="M1230 625 H1246 V175 H894" class="ln" marker-end="url(#a)"/>
+  <text x="1240" y="166" class="l" text-anchor="end">relay requests → Session.request()</text>
+
+  <!-- model -->
+  <path d="M900 670 V688 H1282 V500 H1306" class="ln" marker-end="url(#a)"/>
+  <text x="980" y="706" class="l">model API over HTTPS (from env)</text>
+  <path d="M1282 688 V735 H1306" class="lo" marker-end="url(#ao)"/>
+  <rect x="1310" y="420" width="250" height="180" rx="10" class="zone"/>
+  <text x="1328" y="450" class="h">Model endpoint</text>
+  <text x="1328" y="474" class="b">set by the evaluator per task</text>
+  <text x="1328" y="502" class="m">anthropic-messages</text>
+  <text x="1328" y="522" class="m">google-generative-ai</text>
+  <text x="1328" y="542" class="m">openai-completions</text>
+  <text x="1328" y="574" class="b">primary: gemini-3.8-flash</text>
+  <rect x="1310" y="650" width="250" height="150" rx="10" class="ours" stroke-dasharray="7 5"/>
+  <text x="1328" y="680" class="o">dev/mock_model.py</text>
+  <text x="1328" y="704" class="b">scripted, OpenAI-compatible</text>
+  <text x="1328" y="726" class="b">replays dev/scripts/*.jsonl</text>
+  <text x="1328" y="748" class="b">offline loop tests,</text>
+  <text x="1328" y="770" class="b">zero model cost</text>
+
+  <!-- self-check strip -->
+  <rect x="550" y="730" width="680" height="110" rx="8" class="ours"/>
+  <text x="568" y="758" class="o">Self-check before the final reply</text>
+  <text x="568" y="784" class="b">1 every named deliverable exists and parses · 2 one unit system, units stated</text>
+  <text x="568" y="806" class="b">3 cited code limits quoted and checked · 4 key results recomputed a second way</text>
+  <text x="568" y="828" class="b">5 deliver a complete answer early, refine only while time remains</text>
+  <!-- drawn last so the container does not cover it -->
+  <path d="M342 175 H548" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+</svg>
