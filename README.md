@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ple-harness
 
-## Getting Started
+Entry for **Google - Agent Harness on Physical-Engineering's Last Exam (PLE)**.
 
-First, run the development server:
+Built from the official [submission template](https://github.com/physical-engineerings-last-exam/submission-template)
+(Pi coding agent + the competition's `taskbridge.py`), Apache-2.0.
+
+| Setting | Value |
+|---|---|
+| `model_api` | `google-cloud/gemini-3.8-flash` (change in `submission.yaml`) |
+| Pi thinking level | `high` (`THINKING` in `harness.py`) |
+
+## Status
+
+- [x] Repository structure: `submission.yaml`, `serve.py`, `harness.py`, `taskbridge.py`, `task-tools.ts`, `LICENSE`
+- [ ] `artifacts/` — generate with **this** harness (the template's own dev-set run is intentionally not included)
+- [ ] `kit check` and `kit artifacts` pass
+- [ ] Kaggle Writeup (≤ 2,000 words, 3 figures)
+
+## Reproduce
+
+From a checkout of [`google-research/ple`](https://github.com/google-research/ple) next to this repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+uv run python -m kit check ../ple-harness
+uv run python eval/run.py ../ple-harness      # writes artifacts/
+uv run python -m kit artifacts ../ple-harness
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A `google-cloud/<id>` model needs the local model proxy (`docs/models.md` in the kit).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Keys
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+This repository is public. Do **not** commit `.env` or any API key here; keep local keys
+outside the repository and pass them with `--env-file`.
 
-## Learn More
+## Files
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| File | Purpose |
+|---|---|
+| `submission.yaml` | Model, install and start commands |
+| `serve.py` | WebSocket endpoint; hands each task to `harness.solve` |
+| `harness.py` | Runs Pi on each task (`NOTE` prompt, `THINKING`, `UNKNOWN_MODEL`) |
+| `task-tools.ts` | Points Pi's `read`, `write`, `edit`, `bash` tools at the task container |
+| `taskbridge.py` | Competition protocol (from the kit) |
+| `package.json`, `package-lock.json` | Pi 1.1.0, pinned |
+| `AGENTS.md` | Full competition rules for coding agents |
