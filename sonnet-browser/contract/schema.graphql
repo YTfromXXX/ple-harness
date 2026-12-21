@@ -1,0 +1,36 @@
+"""
+The front end's view of the ChartUI back end, written for an Apollo layer to serve later. A SKELETON: no Apollo server, resolvers or federation exist yet.
+Each field is mapped in resolvers.json to a back-end route, to the front end itself ("local"), or marked "unbuilt".
+"""
+schema { query: Query mutation: Mutation }
+
+enum FikuSide { A B }
+
+type Health { ok: Boolean! }
+
+"Answer of POST /api/v1/pass/login (the Pop Pass seat and a one-time challenge)."
+type PassSession { mode: String! round: Int seat: String challenge: String challengeTtl: Int }
+
+input KeyRequest { challenge: String! pub: String! sig: String! endorse: String }
+
+"Answer of POST /api/v1/pass/keys."
+type KeyReceipt { keyId: String! round: Int seat: String }
+
+type FikuState { side: FikuSide! name: String! album: String! cell: String! bpm: Int! }
+
+type Persona { fiku: FikuSide! name: String! ai: String! game: String! }
+type Crn { file: String! units: [String!]! entriesDigest: String! }
+type Api { id: String! hosts: [String!]! }
+"A rack container (fikurack/1): one model slot, one botanical CRN file, 2 to 8 APIs. The model is null until the operator chooses one."
+type Container { id: ID! persona: Persona! crn: Crn! apis: [Api!]! modelChosen: Boolean! }
+
+type Query {
+  health: Health!
+  fiku(side: FikuSide!): FikuState
+  containers: [Container!]!
+}
+
+type Mutation {
+  passLogin(url: String!, referrer: String): PassSession!
+  registerKey(input: KeyRequest!): KeyReceipt!
+}

@@ -1,0 +1,223 @@
+{
+ "components": {
+  "schemas": {
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "KeyIn": {
+    "properties": {
+     "challenge": {
+      "maxLength": 1024,
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$",
+      "title": "Challenge",
+      "type": "string"
+     },
+     "endorse": {
+      "anyOf": [
+       {
+        "maxLength": 88,
+        "minLength": 86,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Endorse"
+     },
+     "pub": {
+      "maxLength": 44,
+      "minLength": 43,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Pub",
+      "type": "string"
+     },
+     "sig": {
+      "maxLength": 88,
+      "minLength": 86,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Sig",
+      "type": "string"
+     }
+    },
+    "required": [
+     "challenge",
+     "pub",
+     "sig"
+    ],
+    "title": "KeyIn",
+    "type": "object"
+   },
+   "LoginIn": {
+    "properties": {
+     "referrer": {
+      "anyOf": [
+       {
+        "maxLength": 2048,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Referrer"
+     },
+     "url": {
+      "maxLength": 2048,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "LoginIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Pop Pass routes used by the Sonnet browser (snapshot from the ChartUI back end)",
+  "version": "cure-S1-r57"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/pass/keys": {
+   "post": {
+    "operationId": "pass_register_key_api_v1_pass_keys_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/KeyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Pass Register Key Api V1 Pass Keys Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pass Register Key",
+    "tags": [
+     "pass"
+    ]
+   }
+  },
+  "/api/v1/pass/login": {
+   "post": {
+    "operationId": "pass_login_api_v1_pass_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Pass Login Api V1 Pass Login Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pass Login",
+    "tags": [
+     "pass"
+    ]
+   }
+  }
+ }
+}
