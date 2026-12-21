@@ -1,0 +1,9 @@
+{
+  "options": [
+    "open_circuit",
+    "closed_circuit",
+    "hybrid"
+  ],
+  "selected": "hybrid",
+  "selected_note": "chosen over the cheapest option; field C ct_fan feeders upgraded to suit"
+}

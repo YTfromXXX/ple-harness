@@ -1,0 +1,165 @@
+{
+  "roster": "MENTE メンバー（10+6 スロット）",
+  "members": [
+    {
+      "id": "M01",
+      "slot": "BF01",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "A",
+      "spawn": [
+        44.0,
+        22
+      ]
+    },
+    {
+      "id": "M02",
+      "slot": "BF02",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "A",
+      "spawn": [
+        46.5,
+        22
+      ]
+    },
+    {
+      "id": "M03",
+      "slot": "BF03",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "A",
+      "spawn": [
+        49.0,
+        22
+      ]
+    },
+    {
+      "id": "M04",
+      "slot": "BF04",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "A",
+      "spawn": [
+        51.5,
+        22
+      ]
+    },
+    {
+      "id": "M05",
+      "slot": "BF05",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "A",
+      "spawn": [
+        54.0,
+        22
+      ]
+    },
+    {
+      "id": "M06",
+      "slot": "BF06",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "B",
+      "spawn": [
+        12.0,
+        38
+      ]
+    },
+    {
+      "id": "M07",
+      "slot": "BF07",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "B",
+      "spawn": [
+        14.5,
+        38
+      ]
+    },
+    {
+      "id": "M08",
+      "slot": "BF08",
+      "faction": "ベビーフェイス陣営",
+      "home_field": "B",
+      "spawn": [
+        17.0,
+        38
+      ]
+    },
+    {
+      "id": "M09",
+      "slot": "NS01",
+      "faction": "ナイトサファリ陣営",
+      "home_field": "B",
+      "spawn": [
+        19.5,
+        38
+      ]
+    },
+    {
+      "id": "M10",
+      "slot": "NS02",
+      "faction": "ナイトサファリ陣営",
+      "home_field": "C",
+      "spawn": [
+        72.0,
+        19
+      ]
+    },
+    {
+      "id": "M11",
+      "slot": "NS03",
+      "faction": "ナイトサファリ陣営",
+      "home_field": "C",
+      "spawn": [
+        74.5,
+        19
+      ]
+    },
+    {
+      "id": "M12",
+      "slot": "NS04",
+      "faction": "ナイトサファリ陣営",
+      "home_field": "C",
+      "spawn": [
+        77.0,
+        19
+      ]
+    },
+    {
+      "id": "M13",
+      "slot": "NS05",
+      "faction": "ナイトサファリ陣営",
+      "home_field": "D",
+      "spawn": [
+        72.0,
+        43
+      ]
+    },
+    {
+      "id": "M14",
+      "slot": "NS06",
+      "faction": "ナイトサファリ陣営",
+      "home_field": "D",
+      "spawn": [
+        74.5,
+        43
+      ]
+    },
+    {
+      "id": "M15",
+      "slot": "TP01",
+      "faction": "第三陣営",
+      "home_field": "D",
+      "spawn": [
+        77.0,
+        43
+      ]
+    },
+    {
+      "id": "M16",
+      "slot": "TP02",
+      "faction": "第三陣営",
+      "home_field": "D",
+      "spawn": [
+        79.5,
+        43
+      ]
+    }
+  ]
+}

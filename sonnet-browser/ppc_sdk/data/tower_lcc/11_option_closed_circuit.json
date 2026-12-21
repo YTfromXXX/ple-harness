@@ -1,0 +1,32 @@
+{
+  "id": "closed_circuit",
+  "name_ja": "密閉式",
+  "capex_jpy": 16000000,
+  "install_jpy": 2500000,
+  "fan_kw": 37.0,
+  "spray_pump_kw": 4.0,
+  "approach_k": 6.0,
+  "cycles": 6.0,
+  "dry_below_wb_c": null,
+  "maintenance_h_per_year": 70,
+  "components": [
+    {
+      "item": "fan motor",
+      "years": [
+        10,
+        20
+      ],
+      "jpy": 450000
+    },
+    {
+      "item": "coil cleaning",
+      "years": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "jpy": 350000
+    }
+  ]
+}

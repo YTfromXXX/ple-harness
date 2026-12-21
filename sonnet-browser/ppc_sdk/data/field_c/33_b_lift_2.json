@@ -1,0 +1,14 @@
+{
+  "feeders": [
+    {
+      "id": "B-lift_2",
+      "name_ja": "エレベーター 2",
+      "phases": 3,
+      "pf": 0.85,
+      "kw": 22,
+      "route": "roof",
+      "extra_m": 4,
+      "category": "power"
+    }
+  ]
+}

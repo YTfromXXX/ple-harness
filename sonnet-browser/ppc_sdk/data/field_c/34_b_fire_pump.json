@@ -1,0 +1,14 @@
+{
+  "feeders": [
+    {
+      "id": "B-fire_pump",
+      "name_ja": "消火ポンプ",
+      "phases": 3,
+      "pf": 0.86,
+      "kw": 37,
+      "route": "basement",
+      "extra_m": 0,
+      "category": "power"
+    }
+  ]
+}

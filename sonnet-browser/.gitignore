@@ -1,0 +1,6 @@
+# private pictures and local data: never committed (the album thumbnail you choose, names, secrets)
+desktop/sonnet/local/
+local/
+__pycache__/
+.pytest_cache/
+node_modules/

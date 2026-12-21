@@ -1,0 +1,6 @@
+{
+  "note": "snow + gravity as a generator: meltwater down a 32 m downpipe to a turbine",
+  "head_m": 32.0,
+  "turbine_efficiency": 0.6,
+  "snow_density_kg_m3": 150
+}

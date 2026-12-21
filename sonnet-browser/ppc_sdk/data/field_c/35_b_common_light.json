@@ -1,0 +1,14 @@
+{
+  "feeders": [
+    {
+      "id": "B-common_light",
+      "name_ja": "共用部照明",
+      "phases": 3,
+      "pf": 0.95,
+      "kw": 8,
+      "route": "riser",
+      "extra_m": 30,
+      "category": "lighting"
+    }
+  ]
+}

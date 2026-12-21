@@ -1,0 +1,6 @@
+{
+  "cop_ref": 5.5,
+  "t_ref_c": 29.0,
+  "slope_per_k": 0.12,
+  "cop_min": 3.0
+}

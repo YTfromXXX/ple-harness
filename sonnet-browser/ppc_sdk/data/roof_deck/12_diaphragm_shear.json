@@ -1,0 +1,9 @@
+{
+  "seismic_coeff": 0.2,
+  "wind_line_kn_m": 6.0,
+  "direction": "y",
+  "patterns": {
+    "A": "36/4 + side-lap @ 450",
+    "B": "36/7 + side-lap @ 300"
+  }
+}

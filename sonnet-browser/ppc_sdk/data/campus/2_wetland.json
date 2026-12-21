@@ -1,0 +1,26 @@
+{
+  "wetland": [
+    [
+      8,
+      14
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      26,
+      32
+    ],
+    [
+      8,
+      32
+    ]
+  ],
+  "buffer_m": 3.0,
+  "rules": {
+    "no_buildings_in_buffer": true,
+    "no_spawn_in_buffer": true,
+    "corridors_may_not_cross_wetland": true
+  }
+}

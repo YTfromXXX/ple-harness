@@ -1,0 +1,9 @@
+{
+  "note": "Published processor and qubit count per backend. Mirrors cure_initial._BACKEND_META (a test keeps them equal). Status is verified against the live backend list before anything is published.",
+  "backends": {
+    "ibm_marrakesh": {"processor": "Heron r2", "qubits": 156},
+    "ibm_sherbrooke": {"processor": "Eagle r3", "qubits": 127},
+    "ibm_brisbane": {"processor": "Eagle r3", "qubits": 127},
+    "ibm_kyoto": {"processor": "Eagle r3", "qubits": 127}
+  }
+}

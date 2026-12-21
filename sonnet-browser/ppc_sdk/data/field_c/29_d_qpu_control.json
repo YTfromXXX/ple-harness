@@ -1,0 +1,19 @@
+{
+  "feeders": [
+    {
+      "id": "D-qpu_control",
+      "name_ja": "QPU 制御ラック",
+      "phases": 3,
+      "pf": 0.95,
+      "kw": 6,
+      "route": "it",
+      "extra_m": 2,
+      "category": "power",
+      "link": {
+        "field": "D",
+        "tag": "qpu_control",
+        "role": "heat_source"
+      }
+    }
+  ]
+}

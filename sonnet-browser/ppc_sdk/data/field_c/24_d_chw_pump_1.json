@@ -1,0 +1,19 @@
+{
+  "feeders": [
+    {
+      "id": "D-chw_pump_1",
+      "name_ja": "冷水ポンプ 1",
+      "phases": 3,
+      "pf": 0.86,
+      "kw": 11,
+      "route": "plant",
+      "extra_m": 2,
+      "category": "power",
+      "link": {
+        "field": "D",
+        "tag": "chw_pump_1",
+        "role": "cooling_equipment"
+      }
+    }
+  ]
+}

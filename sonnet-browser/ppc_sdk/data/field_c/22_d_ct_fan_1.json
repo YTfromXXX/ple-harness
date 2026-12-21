@@ -1,0 +1,24 @@
+{
+  "feeders": [
+    {
+      "id": "D-ct_fan_1",
+      "name_ja": "冷却塔ファン 1（ハイブリッド・散水ポンプ含む）",
+      "phases": 3,
+      "pf": 0.85,
+      "kw": 18.5,
+      "upgrade": {
+        "from_kw": 15,
+        "for_option": "hybrid",
+        "note": "hybrid tower: fan 34 kW + spray pump 3 kW over 2 cells"
+      },
+      "route": "roof",
+      "extra_m": 0,
+      "category": "power",
+      "link": {
+        "field": "D",
+        "tag": "ct_fan_1",
+        "role": "cooling_equipment"
+      }
+    }
+  ]
+}

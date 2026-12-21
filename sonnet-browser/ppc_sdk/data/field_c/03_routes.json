@@ -1,0 +1,34 @@
+{
+  "routes": {
+    "riser": {
+      "base_m": 25,
+      "per_floor_m": 4.0,
+      "tray_group": 12,
+      "note": "MSB → マンション EPS 立上り"
+    },
+    "plant": {
+      "base_m": 42,
+      "per_floor_m": 0,
+      "tray_group": 9,
+      "note": "MSB → フィールドD 冷却プラント"
+    },
+    "it": {
+      "base_m": 18,
+      "per_floor_m": 0,
+      "tray_group": 4,
+      "note": "MSB → フィールドD ラック列"
+    },
+    "roof": {
+      "base_m": 57,
+      "per_floor_m": 0,
+      "tray_group": 3,
+      "note": "MSB → 屋上機械室"
+    },
+    "basement": {
+      "base_m": 20,
+      "per_floor_m": 0,
+      "tray_group": 2,
+      "note": "MSB → 地下ポンプ室"
+    }
+  }
+}
