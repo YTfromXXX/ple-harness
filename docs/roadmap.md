@@ -7,6 +7,8 @@ State of each item is one of **done** (built and tested here), **designed** (wri
 |---|---|
 | Pinned, checksummed copy of the ChartUI back-end pieces (schemas incl. letter rack and the handshake contract, TS layer, conformance vectors) | `intake/` (27 files, ChartUI a8f86ac) |
 | Deployment profiles for `sonnet-browser-<name>.online` (monitor) and `.com` (app + APK page): security headers, CSP compat/strict, site.json | `sonnet-browser/deploy/make_profile.py` (files only; no DNS, TLS or hosting is touched) |
+| Dependency check for the Web monitor app (Next 16 + React 19 + the layer: audit clean, build and browser smoke test pass in a scratch copy; **the app's Next 14.0.4 has critical advisories**) | `docs/app-dependency-check.md` (nothing changed in `package.json` yet) |
+| DNS / SPF / DKIM / DMARC design, zone template generator and offline linter | `docs/dns-mail-auth-design.md`, `deploy/dns/dns_plan.py` (nothing applied to any DNS) |
 | Read-only "plan approver" VS Code extension for the computer-use part | `vscode/plan-approver/` (pure functions tested with Node; not loaded into a real VS Code here) |
 
 ## Needs you (data and actions that live on your side)
