@@ -29,14 +29,24 @@ def check_domain(d):
     return d
 
 
-def template(domain, mode="mail", selector="s1"):
+def template(domain, mode="mail", selector=None, provider="generic"):
     d = check_domain(domain)
     if mode not in ("mail", "no-mail"):
         raise PlanError("mode must be mail or no-mail")
+    if provider not in ("generic", "cloudflare-routing"):
+        raise PlanError("provider must be generic or cloudflare-routing")
+    selector = selector or ("cf2024-1" if provider == "cloudflare-routing" else "s1")
     if not SELECTOR.match(selector):
         raise PlanError("bad DKIM selector")
     lines = ["; zone TEMPLATE for %s (%s). Fill every <PLACEHOLDER> from your provider; nothing here has been applied." % (d, mode)]
-    if mode == "mail":
+    if mode == "mail" and provider == "cloudflare-routing":
+        lines += ["; Cloudflare Email Routing (inbound). The dashboard can add these itself; use this to compare with what it created.",
+                  "@ 3600 IN MX <PRIORITY_1_FROM_DASHBOARD> route1.mx.cloudflare.net.", "@ 3600 IN MX <PRIORITY_2_FROM_DASHBOARD> route2.mx.cloudflare.net.",
+                  "@ 3600 IN MX <PRIORITY_3_FROM_DASHBOARD> route3.mx.cloudflare.net.",
+                  '@ 3600 IN TXT "v=spf1 include:_spf.mx.cloudflare.net ~all"',
+                  '%s._domainkey 3600 IN TXT "v=DKIM1; k=rsa; p=<DKIM_PUBLIC_KEY_FROM_CLOUDFLARE>"' % selector,
+                  '_dmarc 3600 IN TXT "v=DMARC1; p=none; rua=mailto:<REPORT_MAILBOX>@%s; adkim=s; aspf=s"' % d]
+    elif mode == "mail":
         lines += ["@ 3600 IN MX 10 <MX_HOST_1>.", "@ 3600 IN MX 20 <MX_HOST_2>.",
                   '@ 3600 IN TXT "v=spf1 include:<SPF_INCLUDE_FROM_PROVIDER> ~all"',
                   '%s._domainkey 3600 IN TXT "v=DKIM1; k=rsa; p=<DKIM_PUBLIC_KEY_FROM_PROVIDER>"' % selector,
@@ -108,6 +118,8 @@ def lint(records, domain, mode="mail"):
             err.append("SPF has more than 10 DNS-lookup mechanisms")
         elif n > 5:
             warn.append("SPF already uses %d lookups; includes may add more (limit 10)" % n)
+        if any(t.endswith("spf.mx.cloudflare.net") and not t.endswith("_spf.mx.cloudflare.net") for t in s):
+            warn.append("SPF names spf.mx.cloudflare.net without the underscore: check the exact include string in the Cloudflare dashboard")
         if mode == "mail" and s[-1] == "~all":
             warn.append("SPF ends in ~all: move to -all once the provider's mail is confirmed to pass")
     mx = by("MX", d)
@@ -169,13 +181,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("template")
-    t.add_argument("--domain", required=True); t.add_argument("--mode", default="mail"); t.add_argument("--selector", default="s1")
+    t.add_argument("--domain", required=True); t.add_argument("--mode", default="mail"); t.add_argument("--selector", default=None); t.add_argument("--provider", default="generic")
     l = sub.add_parser("lint")
     l.add_argument("zone"); l.add_argument("--domain", required=True); l.add_argument("--mode", default="mail")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "template":
-            sys.stdout.write(template(a.domain, a.mode, a.selector))
+            sys.stdout.write(template(a.domain, a.mode, a.selector, a.provider))
             return 0
         recs = parse_zone(open(a.zone, encoding="utf-8").read(), check_domain(a.domain))
         err, warn = lint(recs, a.domain, a.mode)

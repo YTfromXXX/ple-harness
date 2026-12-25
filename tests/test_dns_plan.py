@@ -123,3 +123,19 @@ def test_the_tool_never_touches_the_network_or_holds_keys():
     src = (ROOT / "deploy/dns/dns_plan.py").read_text()
     for bad in ("import socket", "import urllib", "import requests", "subprocess", "dns.resolver", "getenv", "environ"):
         assert bad not in src, bad
+
+
+def test_cloudflare_routing_template_and_a_filled_copy_lints_clean():
+    t = dp.template("cure-api.com", "mail", provider="cloudflare-routing")
+    for needed in ("route1.mx.cloudflare.net.", "route2.mx.cloudflare.net.", "route3.mx.cloudflare.net.", "include:_spf.mx.cloudflare.net", "cf2024-1._domainkey", "<DKIM_PUBLIC_KEY_FROM_CLOUDFLARE>"):
+        assert needed in t
+    err, _ = dp.lint(dp.parse_zone(t, "cure-api.com"), "cure-api.com")
+    assert any("PLACEHOLDER" in e for e in err)
+    filled = (t.replace("<PRIORITY_1_FROM_DASHBOARD>", "10").replace("<PRIORITY_2_FROM_DASHBOARD>", "20").replace("<PRIORITY_3_FROM_DASHBOARD>", "30")
+              .replace("<DKIM_PUBLIC_KEY_FROM_CLOUDFLARE>", KEY).replace("<REPORT_MAILBOX>", "dmarc-reports").replace("<CERTIFICATE_AUTHORITY_DOMAIN>", "ca.example"))
+    err, warn = dp.lint(dp.parse_zone(filled, "cure-api.com"), "cure-api.com")
+    assert err == [] and any("p=none" in w for w in warn)
+    bad = filled.replace("_spf.mx.cloudflare.net", "spf.mx.cloudflare.net")
+    assert any("underscore" in w for w in dp.lint(dp.parse_zone(bad, "cure-api.com"), "cure-api.com")[1])
+    with pytest.raises(dp.PlanError):
+        dp.template("cure-api.com", "mail", provider="nobody")

@@ -30,3 +30,14 @@ def test_manifest_is_read_only_and_unpublished():
     assert "dependencies" not in m and "devDependencies" not in m
     assert m["capabilities"]["untrustedWorkspaces"]["supported"] is False
     assert "never runs anything" in m["description"]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node is not installed")
+def test_mail_worker_node_tests_pass_and_the_worker_is_content_blind():
+    r = subprocess.run(["node", "--test", "test/worker.test.js"], cwd=ROOT / "workers/mail-pairing", capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stdout + r.stderr
+    src = "\n".join(l for l in (ROOT / "workers/mail-pairing/src/lib.js").read_text().splitlines() if not l.lstrip().startswith("//"))
+    for bad in ("message.from", "message.to", "message.headers", "forward(", "reply(", "console.", "localStorage", "KV", "R2", "D1", "waitUntil"):
+        assert bad not in src, bad
+    toml = (ROOT / "workers/mail-pairing/wrangler.toml").read_text()
+    assert "account_id" not in toml and "HMAC_KEY =" not in toml and "secret put" in toml

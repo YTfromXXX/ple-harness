@@ -19,6 +19,7 @@ WANT = [  # (source path or directory in ChartUI, relative to its root)
     "schema/apollo_book_rack.graphql",
     "schema/letter_rack.graphql",
     "schema/JSON/handshake_mail_vault.json",
+    "schema/JSON/handshake_hmac_vector.json",
     "python_vm_api/sample_queries.graphql",
     "docs/mobile/conformance_vectors.json",
     "docs/mobile/README.md",
