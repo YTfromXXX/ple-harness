@@ -4,7 +4,7 @@
 import { ApolloClient, HttpLink, InMemoryCache, gql } from "@apollo/client/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { CHANNEL_DOCK, ZAP_CHANNEL, LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, TITLE_CALL_BEAT } from "../src/generated/operations";
+import { CANDY, CHANNEL_DOCK, ZAP_CHANNEL, LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, TITLE_CALL_BEAT } from "../src/generated/operations";
 import { LUNA6_FOOTER } from "../src/constants";
 import { KeyPairSlot } from "../src/components/KeyPairSlot";
 import { RingGauge } from "../src/components/RingGauge";
@@ -46,6 +46,8 @@ async function main() {
   check("luna6_footer_last", lines[lines.length - 1] === LUNA6_FOOTER && ask.network === false && ask.mode === "luna-6" && ask.noSource === false, lines.slice(-2));
   const none = (await client.query({ query: gql(LUNA6_ASK), variables: { q: "zzzz qqqq" } })).data.luna6;
   check("luna6_no_source", none.noSource === true && none.text.trim().endsWith(LUNA6_FOOTER), none.text);
+  const cand = (await client.query({ query: gql(CANDY), variables: { q: "第7拍 山", mode: "AUTO" } })).data.candy;
+  check("candy_auto_without_key_is_luna6", cand.mode === "luna-6" && cand.network === false && cand.text.trim().endsWith(LUNA6_FOOTER), cand);
   const dock = (await client.query({ query: gql(CHANNEL_DOCK), variables: { offline: false } })).data.channelDock;
   const state = (n: number) => dock[n - 1].doorState;
   check("dock_19_channels_with_door_states", dock.length === 19 && state(2) === "AVAILABLE" && state(5) === "ZZZ" && state(17) === "NO_ENTRY", dock.map((c: { doorState: string }) => c.doorState));

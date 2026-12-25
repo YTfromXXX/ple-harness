@@ -17,9 +17,12 @@ DEST = HERE / "chartui"
 MANIFEST = DEST / "MANIFEST.json"
 WANT = [  # (source path or directory in ChartUI, relative to its root)
     "schema/apollo_book_rack.graphql",
+    "schema/letter_rack.graphql",
+    "schema/JSON/handshake_mail_vault.json",
     "python_vm_api/sample_queries.graphql",
     "docs/mobile/conformance_vectors.json",
     "docs/mobile/README.md",
+    "docs/mobile/automotive_design.md",
     "frontend_next_spec",
 ]
 SKIP_PARTS = {"node_modules", ".git", ".next", "keys", "local", "local_memory", "chartui_local", "__pycache__"}

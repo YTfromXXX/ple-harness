@@ -1,8 +1,8 @@
 import { gql, useQuery, useSubscription } from "@apollo/client";
 import type { BmiTelemetryInput } from "./generated/schema-types";
 import {
-  CHANNEL_DOCK, LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, STREAM_BEATS, TITLE_CALL_BEAT, ZAP_CHANNEL,
-  type ChannelDockResult, type Luna6AskResult, type ZapChannelResult, type PackageOverviewResult, type RingDemoResult, type RingOptInResult, type SignatureBadgesResult,
+  CANDY, CHANNEL_DOCK, LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, STREAM_BEATS, TITLE_CALL_BEAT, ZAP_CHANNEL,
+  type CandyResult, type CandyVariables, type ChannelDockResult, type Luna6AskResult, type ZapChannelResult, type PackageOverviewResult, type RingDemoResult, type RingOptInResult, type SignatureBadgesResult,
   type StreamBeatsResult, type TitleCallBeatResult,
 } from "./generated/operations";
 
@@ -20,6 +20,10 @@ export function useOverlayRing(consent: boolean, input?: Omit<BmiTelemetryInput,
 
 /** luna-6 search: offline answer from the local endpoint. Nothing is sent until the viewer types a question. */
 export const useLuna6Ask = (q: string) => useQuery<Luna6AskResult, { q: string }>(gql(LUNA6_ASK), { variables: { q }, skip: q.trim() === "" });
+
+/** candy: the optional provider route. The browser never holds a provider key; the server decides (AUTO = provider only if it has a key, else luna-6). */
+export const useCandy = (q: string, mode: "AUTO" | "OFFLINE" | "PROVIDER" = "AUTO") =>
+  useQuery<CandyResult, CandyVariables>(gql(CANDY), { variables: { q, mode }, skip: q.trim() === "" });
 
 /** The channel dock (19 channels + door state of each). `offline` = luna-6: only ZZZ / AVAILABLE, gates still closed. */
 export const useChannelDock = (offline: boolean) => useQuery<ChannelDockResult, { offline: boolean }>(gql(CHANNEL_DOCK), { variables: { offline } });

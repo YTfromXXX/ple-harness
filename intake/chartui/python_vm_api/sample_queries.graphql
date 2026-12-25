@@ -50,3 +50,7 @@ query ZapChannel($id: Int!, $offline: Boolean) {
 subscription StreamBeats($i: Int!) {
   streamFikuBeat(beatIndex: $i) { beatIndex shape bpm titleChar subtitle }
 }
+
+query Candy($q: String!, $mode: CandyMode) {
+  candy(query: $q, mode: $mode) { text footer mode network noSource fallbackReason }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "cure-handshake/v1",
+  "note": "Contract for the oracle -> VM vault handshake. `template` is a fill-in form (its placeholders are rejected on purpose); `rules` is what python_vm_api/cure_bridge.validate_handshake_vault enforces, and a test keeps the two in step. The pairing driver is the NAME of an environment variable, never its value. No raw secret, e-mail address or mail body ever travels in this payload; `raw_message_hash` is only a sha256 of the message the sender holds. Everything accepted here stays provisional until signed elsewhere.",
+  "template": {
+    "schema": "cure-handshake/v1",
+    "direction": "oracle_to_vm_vault",
+    "cert_id": "cert_20261226_001",
+    "nonce": "<base64url-random-nonce-verified-by-NonceStore>",
+    "timestamp_utc": "2026-12-26T05:00:00Z",
+    "routing_meta": {"area": "sig2", "code_namespace": "COMMUNICATE", "pairing_driver": "env:GEMINI_FLASH_API_KEY", "botanical_set": "default"},
+    "rack_binding": {"subgraph": "apollo_book_rack", "allowed_color_letters": ["S", "R", "B", "P"], "default_channel_id": 1, "fallback_mode": "luna-6"},
+    "mail_digest": {"algo": "sha256", "raw_message_hash": "<hex-sha256-of-the-message-the-sender-holds>", "route_type": "prompt_cure_api"},
+    "guardrails": {"popkivy_mod_range": [0.9, 1.07], "loop_guard": true, "allow_raw_secrets": false, "is_provisional": true}
+  },
+  "rules": {
+    "direction": "oracle_to_vm_vault",
+    "cert_id_pattern": "^cert_[0-9]{8}_[0-9]{3}$",
+    "nonce_pattern": "^[A-Za-z0-9_-]{16,128}$",
+    "timestamp_format": "%Y-%m-%dT%H:%M:%SZ",
+    "max_age_seconds": 300,
+    "max_future_seconds": 30,
+    "areas": ["sig2"],
+    "code_namespaces": ["COMMUNICATE", "Sig2"],
+    "pairing_driver_pattern": "^env:[A-Z][A-Z0-9_]{2,63}$",
+    "botanical_set_pattern": "^[a-z0-9_-]{1,32}$",
+    "subgraph": "apollo_book_rack",
+    "color_letters_source": "schema/apollo_book_rack.graphql FikuNodeCoord.color",
+    "channel_id_range": [1, 19],
+    "fallback_mode": "luna-6",
+    "digest_algo": "sha256",
+    "route_types": ["prompt_cure_api"],
+    "popkivy_mod_bounds": [0.9, 1.07],
+    "required_guardrails": {"allow_raw_secrets": false, "loop_guard": true, "is_provisional": true},
+    "nonce_ttl_must_be_at_least_seconds": 330
+  }
+}

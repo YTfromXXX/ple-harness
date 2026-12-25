@@ -1,11 +1,12 @@
 {
  "files": {
   "docs/mobile/README.md": "18ca883bcfa56f7812588471d648c47645d5c451a8b1e2e22e314aa89e3fd02b",
+  "docs/mobile/automotive_design.md": "412898f136db38ebab215ad743c41f77d6550bfab767f33a8c514ec2f1797379",
   "docs/mobile/conformance_vectors.json": "32be678ed5678aaf5b58266b6782a2343b6e56ca5d8dc28aa72effa79cfe805d",
   "frontend_next_spec/README.md": "c1828f703decaa860097892efe31cb5f32e93ed6a14d29ac00edfec5ba848921",
   "frontend_next_spec/package-lock.json": "c41a0ba8b8acf046b5b9b2a6df4df3cd94044d1cadb6f0ba8ac111ee51ba07d2",
   "frontend_next_spec/package.json": "4f54bfb265ecc7a69f40e6e93560520571ad8610e8e379cdc1898570a96da39b",
-  "frontend_next_spec/scripts/e2e.ts": "bfd7f897284b85e8cc461d4c655082a2316a7657b1b082bfe10d75b5b67d84bf",
+  "frontend_next_spec/scripts/e2e.ts": "cab2ff32ba130a1c4785fa64b7a6554fdc6d532f00017d4a240a9daa3b32add4",
   "frontend_next_spec/src/client.ts": "83886f91d432c6fac5f3c8ffc97717337eb4c806009af7d4788122663d6cad2d",
   "frontend_next_spec/src/components/BookRackPage.tsx": "b93da5a34214f4ea6e3d8a0def8b2a03f6f02c3868fe240fc4a986128daa8d84",
   "frontend_next_spec/src/components/ChannelDock.tsx": "f1000152abb9d1aaf22c36d9769603643c2f8d283e8ddc0ff3852d9ebf43d9d9",
@@ -17,15 +18,17 @@
   "frontend_next_spec/src/components/Sig2Badge.tsx": "b56ece35713c810c5d4538fe763eb46c0174cc23c0ed68aa13423233eb863078",
   "frontend_next_spec/src/components/TwoPaneViewer.tsx": "726d2b5ddab2f6b657cb2d392ea0bec7e30d62632d35847bbcaff05291ea8c12",
   "frontend_next_spec/src/constants.ts": "bf198b7126b56d20efe10c983a38661418c3ec803bdfae0e5155d939fa231021",
-  "frontend_next_spec/src/generated/operations.ts": "dac0e2e38430a6fbb5c792a598de83d1273eaa2c548463b1cd4b2d469dc96470",
-  "frontend_next_spec/src/generated/schema-types.ts": "a0861d25828bc7ea74755215554475739fc7f4fdc2f2f8d8eb87be42f990d814",
-  "frontend_next_spec/src/hooks.ts": "3c1e0dcebd6965978f51f0c1655fee96362d64b20dc865fa276285c8ff2a1ff4",
+  "frontend_next_spec/src/generated/operations.ts": "ceb4eb5f94f43a15d532fbf9c0a5312ab64ad23474eeb3e65a98468ab89c3c30",
+  "frontend_next_spec/src/generated/schema-types.ts": "b4e01c232bd132350707d74bf4e66b6d5fb92a51d6336c70693a25fc5fe2f44d",
+  "frontend_next_spec/src/hooks.ts": "f31b30301e1b63752637cdd9b7418a795c62c9091415391a03848a2411698cd8",
   "frontend_next_spec/src/index.ts": "c6368e6664248d31f049384ffcf19925d53952c6d64f3ecbf743e84cb1bd8052",
   "frontend_next_spec/tsconfig.json": "8b24f7fd7574385e83c9f6d970b77d38e18ff92393801a53ff258f9cd1faa1b2",
-  "python_vm_api/sample_queries.graphql": "2b330b19b7280ba66e067e554d272ffabe74f014f2aa5be1a619d87fc1ba6bf4",
-  "schema/apollo_book_rack.graphql": "8f1c8d9365d523ed21d45cc80690f58483850e32bba9cba5c89876497fdef8a4"
+  "python_vm_api/sample_queries.graphql": "c2d0d0dbd759e483e13748735a32899cb05982621092a9dc5785acbed1841090",
+  "schema/JSON/handshake_mail_vault.json": "2bae1d81d28033057e09a2534686277594b29423a6456579227bd1e7e40522cb",
+  "schema/apollo_book_rack.graphql": "231323989a48a931a11bd98cfc614437689c96cbb22240d8e6128505cc5cba4b",
+  "schema/letter_rack.graphql": "b21fa7ffd8cd7908c1ccda0913541389c66a4f937b7d3e5b202fb06d333df079"
  },
  "format": "intake/1",
- "source_commit": "28edb4e91056019774a38167b09d480c37fec7cf",
+ "source_commit": "a8f86acacf08d5db2e232f055c4a825f3d8ee1fc",
  "source_repo": "YTfromXXX/ChartUI"
 }

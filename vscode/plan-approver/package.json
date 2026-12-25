@@ -1,0 +1,23 @@
+{
+  "name": "plan-approver",
+  "displayName": "Plan Approver (read-only)",
+  "description": "Reads an allow-listed PLAN file, shows each proposed command, lets YOU approve or skip it, and prints the approved commands for you to run yourself. It never runs anything.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "categories": ["Other"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Reads files from the workspace." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "planApprover.open", "title": "Plan Approver: Review a plan file" }
+    ]
+  },
+  "scripts": { "test": "node --test test/lib.test.js" }
+}
