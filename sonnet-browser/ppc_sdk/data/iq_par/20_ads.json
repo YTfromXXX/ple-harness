@@ -1,0 +1,34 @@
+{
+  "audience_ja": "エンジニア（構造・土木・電気・機械）",
+  "product_ja": "IQ Par — エンジニアのためのゴルフ式スコアカード",
+  "budget_jpy": 300000,
+  "step_jpy": 10000,
+  "min_share": {
+    "premium": 0.2,
+    "entry": 0.2
+  },
+  "par_note": "Par = break-even cost per sign-up = lifetime value / target ROAS. Tier values are assumptions to replace with campaign data.",
+  "tiers": [
+    {
+      "id": "premium",
+      "name_ja": "高級広告（専門誌・技術カンファレンス）",
+      "cpm_jpy": 3500,
+      "ctr": 0.012,
+      "cvr": 0.09,
+      "reach_cap": 60000,
+      "ltv_jpy": 9000
+    },
+    {
+      "id": "entry",
+      "name_ja": "エントリー広告（SNS・検索）",
+      "cpm_jpy": 600,
+      "ctr": 0.008,
+      "cvr": 0.035,
+      "reach_cap": 900000,
+      "ltv_jpy": 3000
+    }
+  ],
+  "objective": "value",
+  "objective_note": "value = sign-ups x lifetime value (assumed); 'signups' maximises sign-ups instead",
+  "target_roas": 1.5
+}

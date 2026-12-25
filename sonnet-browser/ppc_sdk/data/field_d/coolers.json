@@ -1,0 +1,12 @@
+{
+  "note": "Space-cell widths are design assumptions (the 'variable ratio'); edit freely. Nominal is 6.25u.",
+  "coolers": [
+    {"id": "cooler_qwerty", "layout": "qwerty", "space_u": 6.25},
+    {"id": "cooler_azerty", "layout": "azerty", "space_u": 7.0}
+  ],
+  "loop": {
+    "t_set_c": 12.0, "t_start_c": 14.0, "thermal_mass_kj_k": 2000.0,
+    "gain_kw_per_k": 40.0, "events_per_tick": 16, "tick_hz": 10,
+    "fcu_cooling_kw": 1.2, "base_occupancy": 0.4
+  }
+}

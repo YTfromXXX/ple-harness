@@ -1,0 +1,10 @@
+{
+  "id": "team4", "name_ja": "パターン2：4名フル編成", "hours": 3.0, "budget_jpy": [8000, 10000], "total_pay_jpy": 12000,
+  "members": [
+    {"id": "A", "role_ja": "マシン操縦（リーダー）", "area_ja": "フェアウェイ・平坦部", "machine_iq": 118, "load_index": 20.5, "coef": 1.10, "balls": 1400, "pay_given_jpy": 3300},
+    {"id": "B", "role_ja": "ラフ・斜面スイーパー", "area_ja": "急斜面・深いラフ", "machine_iq": 95, "load_index": 26.8, "coef": 1.15, "balls": 600, "pay_given_jpy": 3450},
+    {"id": "C", "role_ja": "バンカー・林間ハンター", "area_ja": "バンカー縁・林の中", "machine_iq": 90, "load_index": 25.4, "coef": 1.05, "balls": 450, "pay_given_jpy": 3150},
+    {"id": "D", "role_ja": "洗浄・選別・集計", "area_ja": "ヤード・洗浄機", "machine_iq": 105, "load_index": 19.0, "coef": 0.70, "balls": 0, "pay_given_jpy": 2100}
+  ],
+  "balls_note": "assumed per-member counts; replace with measured counts"
+}

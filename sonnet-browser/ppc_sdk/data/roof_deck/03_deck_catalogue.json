@@ -1,0 +1,49 @@
+{
+  "note": "allow_kpa = c_allow / span² (factored resistance); shear per fastener pattern",
+  "decks": [
+    {
+      "id": "D38-075",
+      "depth_mm": 38,
+      "t_mm": 0.75,
+      "mass_kg_m2": 8.6,
+      "c_allow": 13.0,
+      "shear_kn_m": {
+        "A": 6.0,
+        "B": 8.4
+      }
+    },
+    {
+      "id": "D51-090",
+      "depth_mm": 51,
+      "t_mm": 0.9,
+      "mass_kg_m2": 10.4,
+      "c_allow": 22.0,
+      "shear_kn_m": {
+        "A": 9.0,
+        "B": 12.6
+      }
+    },
+    {
+      "id": "D76-100",
+      "depth_mm": 76,
+      "t_mm": 1.0,
+      "mass_kg_m2": 12.1,
+      "c_allow": 40.0,
+      "shear_kn_m": {
+        "A": 12.0,
+        "B": 16.8
+      }
+    },
+    {
+      "id": "D76-120",
+      "depth_mm": 76,
+      "t_mm": 1.2,
+      "mass_kg_m2": 14.5,
+      "c_allow": 60.0,
+      "shear_kn_m": {
+        "A": 16.0,
+        "B": 22.4
+      }
+    }
+  ]
+}

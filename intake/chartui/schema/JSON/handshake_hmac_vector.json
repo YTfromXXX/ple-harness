@@ -1,0 +1,7 @@
+{
+ "note": "TEST VECTOR ONLY. The key is public and protects nothing. A port (the Cloudflare Email Worker) must produce this exact signature.",
+ "algorithm": "HMAC-SHA256 over the exact request body bytes, signature as lowercase hex in the X-Handshake-Signature header",
+ "key_utf8": "test-vector-key-not-secret",
+ "body_utf8": "{\"hello\":\"worker\",\"n\":1}",
+ "signature_hex": "1f920948d0f884ff4fcd9892b11686dbe8658615b03481230eedfda1b10cccf8"
+}

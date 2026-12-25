@@ -1,0 +1,80 @@
+{
+ "format": "notebook/1",
+ "title": "サンプル: 4 区画ドライブ",
+ "entries": [
+  {
+   "seq": 0,
+   "event": {
+    "actor": "driver",
+    "district": "東",
+    "item": "coffee",
+    "kind": "buy",
+    "price_jpy": 180,
+    "qty": 2,
+    "t": 0
+   },
+   "h": "23e0afe68ab76861de4472774af40b0bf6fb7ec332a60123869c4f5bb310f6a2"
+  },
+  {
+   "seq": 1,
+   "event": {
+    "actor": "driver",
+    "district": "東",
+    "kind": "fare",
+    "leg": "L1",
+    "price_jpy": 500,
+    "t": 40
+   },
+   "h": "8df45ec3d75f2307db957cf573c18717fb74646b62191762faf6f6d6240f2c39"
+  },
+  {
+   "seq": 2,
+   "event": {
+    "actor": "driver",
+    "district": "南",
+    "kind": "move",
+    "leg": "L1",
+    "t": 95
+   },
+   "h": "00c8472e4aa5eb0a041358d47cb91f225fed0608884eb5453010bc33ad033127"
+  },
+  {
+   "seq": 3,
+   "event": {
+    "actor": "driver",
+    "district": "南",
+    "kind": "toll",
+    "leg": "L2",
+    "price_jpy": 300,
+    "t": 120
+   },
+   "h": "2860233cd09d1f18b844ce6c0bfdc78b9e5596ab719f024d8f76f19c409abe59"
+  },
+  {
+   "seq": 4,
+   "event": {
+    "actor": "driver",
+    "district": "西",
+    "item": "coffee",
+    "kind": "sell",
+    "price_jpy": 250,
+    "qty": 1,
+    "t": 180
+   },
+   "h": "a824dab8d59c7a1ac0fbccfa57185e8842e6e55455140ed669340f6c2db226db"
+  },
+  {
+   "seq": 5,
+   "event": {
+    "actor": "driver",
+    "district": "北",
+    "kind": "fuel",
+    "leg": "L3",
+    "price_jpy": 2400,
+    "t": 240
+   },
+   "h": "d91fbd6484a08315d3e82eea3fb0bfb5bc033d73be778bf81117842ec11f5dcf"
+  }
+ ],
+ "head": "d91fbd6484a08315d3e82eea3fb0bfb5bc033d73be778bf81117842ec11f5dcf"
+}

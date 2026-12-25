@@ -1,0 +1,10 @@
+{
+  "name": "PPC キャンパス",
+  "size_m": [
+    100,
+    64
+  ],
+  "grid_m": 5,
+  "ref_elevation_m": 820,
+  "note": "All fields share this campus: one world origin, one wetland, one member roster."
+}

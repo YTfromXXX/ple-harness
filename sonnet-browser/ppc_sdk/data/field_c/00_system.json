@@ -1,0 +1,45 @@
+{
+  "project": "PPC マンション 低圧配電",
+  "supply": {
+    "voltage_3ph_v": 400,
+    "voltage_1ph_v": 230,
+    "frequency_hz": 50,
+    "earthing": "TN-S"
+  },
+  "vd_limits_pct": {
+    "feeder": 2.5,
+    "total": {
+      "power": 5.0,
+      "lighting": 4.0
+    }
+  },
+  "diversity": 0.8,
+  "branch_max_mm2": 16,
+  "max_parallel_runs": 4,
+  "breaker_ratings_a": [
+    6,
+    10,
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    63,
+    80,
+    100,
+    125,
+    160,
+    200,
+    250,
+    315,
+    400,
+    500,
+    630,
+    800,
+    1000,
+    1250,
+    1600
+  ],
+  "note": "Values are editable inputs; 400/230 V is the default, change for 415/240 V etc."
+}

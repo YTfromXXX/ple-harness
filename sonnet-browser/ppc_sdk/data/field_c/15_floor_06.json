@@ -1,0 +1,110 @@
+{
+  "floor": 6,
+  "feeders": [
+    {
+      "id": "F06-DB",
+      "name_ja": "6階 分電盤（照明・コンセント）",
+      "phases": 3,
+      "pf": 0.9,
+      "kw": 16.0,
+      "route": "riser",
+      "extra_m": 6,
+      "category": "power",
+      "branches": [
+        {
+          "id": "F06-DB-L1",
+          "name_ja": "照明 1",
+          "kw": 1.2,
+          "phases": 1,
+          "pf": 0.95,
+          "length_m": 22,
+          "category": "lighting"
+        },
+        {
+          "id": "F06-DB-L2",
+          "name_ja": "照明 2",
+          "kw": 1.2,
+          "phases": 1,
+          "pf": 0.95,
+          "length_m": 27,
+          "category": "lighting"
+        },
+        {
+          "id": "F06-DB-L3",
+          "name_ja": "照明 3",
+          "kw": 1.2,
+          "phases": 1,
+          "pf": 0.95,
+          "length_m": 32,
+          "category": "lighting"
+        },
+        {
+          "id": "F06-DB-L4",
+          "name_ja": "照明 4",
+          "kw": 1.2,
+          "phases": 1,
+          "pf": 0.95,
+          "length_m": 37,
+          "category": "lighting"
+        },
+        {
+          "id": "F06-DB-P1",
+          "name_ja": "コンセント 1",
+          "kw": 2.0,
+          "phases": 1,
+          "pf": 0.9,
+          "length_m": 18,
+          "category": "power"
+        },
+        {
+          "id": "F06-DB-P2",
+          "name_ja": "コンセント 2",
+          "kw": 2.0,
+          "phases": 1,
+          "pf": 0.9,
+          "length_m": 24,
+          "category": "power"
+        },
+        {
+          "id": "F06-DB-P3",
+          "name_ja": "コンセント 3",
+          "kw": 2.0,
+          "phases": 1,
+          "pf": 0.9,
+          "length_m": 30,
+          "category": "power"
+        },
+        {
+          "id": "F06-DB-P4",
+          "name_ja": "コンセント 4",
+          "kw": 2.0,
+          "phases": 1,
+          "pf": 0.9,
+          "length_m": 36,
+          "category": "power"
+        }
+      ]
+    },
+    {
+      "id": "F06-FCU",
+      "name_ja": "6階 FCU盤（窓13か所）",
+      "phases": 3,
+      "pf": 0.9,
+      "kw": 0.3,
+      "route": "riser",
+      "extra_m": 3,
+      "category": "power",
+      "branches_from_field": {
+        "field": "A",
+        "tag_prefix": "fcu_f6_",
+        "board_xy": [
+          16.0,
+          1.6
+        ],
+        "kw_each": 0.15,
+        "pf": 0.9,
+        "drop_m": 3.0
+      }
+    }
+  ]
+}

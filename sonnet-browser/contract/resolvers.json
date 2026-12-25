@@ -1,0 +1,7 @@
+{
+  "Query.health": {"to": "backend", "method": "GET", "path": "/api/v1/pinkpop/health", "note": "not in the snapshot; the back end lists it, the browser does not call it yet"},
+  "Query.fiku": {"to": "local", "note": "computed in the browser by fiku.js from the album pad"},
+  "Query.containers": {"to": "unbuilt", "note": "needs the rack; fikurack/1 manifests are checked in ChartUI/rack"},
+  "Mutation.passLogin": {"to": "backend", "method": "POST", "path": "/api/v1/pass/login"},
+  "Mutation.registerKey": {"to": "backend", "method": "POST", "path": "/api/v1/pass/keys"}
+}

@@ -1,0 +1,6 @@
+{
+  "roofing_kpa": 0.45,
+  "insulation_kpa": 0.1,
+  "services_kpa": 0.25,
+  "ceiling_kpa": 0.15
+}

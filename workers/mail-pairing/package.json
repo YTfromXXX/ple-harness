@@ -1,0 +1,8 @@
+{
+  "name": "mail-pairing-worker",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Cloudflare Email Worker: turns an inbound message into a hash-only cure-handshake/v1 request. No body, address or subject leaves the Worker.",
+  "scripts": { "test": "node --test test/worker.test.js" }
+}

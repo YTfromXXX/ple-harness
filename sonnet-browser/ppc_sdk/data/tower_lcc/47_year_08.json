@@ -1,0 +1,10 @@
+{
+  "year": 8,
+  "escalation": {
+    "power": 0.02,
+    "water": 0.025,
+    "labour": 0.015
+  },
+  "hours_factor": 1.0,
+  "events": []
+}

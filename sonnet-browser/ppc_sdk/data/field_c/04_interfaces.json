@@ -1,0 +1,38 @@
+{
+  "game_loop": {
+    "tick_hz": 10,
+    "demand_range": [
+      0.0,
+      1.2
+    ],
+    "trip_model": "thermal_i2t",
+    "trip_constant": 40.0
+  },
+  "qpu": {
+    "register": "feeder",
+    "width": 32,
+    "encoding": "x_on_fault",
+    "format": "OpenQASM 3",
+    "backend": "cure_oracle.qpu_router (job bus)"
+  },
+  "field_d": {
+    "cooling_equipment": [
+      "chiller_1",
+      "chiller_2",
+      "ct_fan_1",
+      "ct_fan_2",
+      "chw_pump_1",
+      "chw_pump_2",
+      "cw_pump_1",
+      "cw_pump_2"
+    ],
+    "heat_sources": [
+      "qpu_cryo",
+      "qpu_control",
+      "game_rack_a",
+      "game_rack_b"
+    ],
+    "demand_signal": "cooling_demand",
+    "note": "C → D: rack electrical kW = heat into the loop. D → C: cooling_demand scales cooling feeders."
+  }
+}

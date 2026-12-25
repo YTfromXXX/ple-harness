@@ -1,0 +1,64 @@
+{
+  "id": "MSB-1",
+  "name_ja": "主配電盤 MSB-1",
+  "busbar_a": 1600,
+  "incomer_a": 1250,
+  "sections": [
+    {
+      "id": "S1",
+      "name_ja": "各階分電盤",
+      "feeders": [
+        "F01-DB",
+        "F02-DB",
+        "F03-DB",
+        "F04-DB",
+        "F05-DB",
+        "F06-DB",
+        "F07-DB",
+        "F08-DB"
+      ]
+    },
+    {
+      "id": "S2",
+      "name_ja": "各階FCU盤",
+      "feeders": [
+        "F01-FCU",
+        "F02-FCU",
+        "F03-FCU",
+        "F04-FCU",
+        "F05-FCU",
+        "F06-FCU",
+        "F07-FCU",
+        "F08-FCU"
+      ]
+    },
+    {
+      "id": "S3",
+      "name_ja": "冷却プラント（→D）",
+      "feeders": [
+        "D-chiller_1",
+        "D-chiller_2",
+        "D-ct_fan_1",
+        "D-ct_fan_2",
+        "D-chw_pump_1",
+        "D-chw_pump_2",
+        "D-cw_pump_1",
+        "D-cw_pump_2"
+      ]
+    },
+    {
+      "id": "S4",
+      "name_ja": "QPU・ゲームループ・建築設備",
+      "feeders": [
+        "D-qpu_cryo",
+        "D-qpu_control",
+        "D-game_rack_a",
+        "D-game_rack_b",
+        "B-lift_1",
+        "B-lift_2",
+        "B-fire_pump",
+        "B-common_light"
+      ]
+    }
+  ]
+}

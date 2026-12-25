@@ -1,0 +1,22 @@
+{
+  "currency": "JPY",
+  "min_wage_jpy_per_h": 1121,
+  "min_wage_note": "assumed: 2025 national weighted average; replace with the prefecture's current rate",
+  "base_pay_jpy": 3000,
+  "machine_iq_standard": 100,
+  "load_index_standard": 22.0,
+  "load_index_note": "ショッターBMI = work load only (steps, climb, squats, balls). Body weight/BMI is not used for pay.",
+  "golf_labels": [
+    {"min_iq": 115, "label": "Eagle"},
+    {"min_iq": 105, "label": "Par+"},
+    {"min_iq": 95, "label": "Par"},
+    {"min_iq": 0, "label": "Par-"}
+  ],
+  "pay_rules": [
+    {"id": "given", "name_ja": "入力どおりの係数（ベース × 係数）"},
+    {"id": "fixed", "name_ja": "固定日給（予算をスコアで按分）"},
+    {"id": "piece", "name_ja": "出来高（回収球数 × 単価）", "yen_per_ball": 3.0},
+    {"id": "hybrid", "name_ja": "最低賃金保証 + 残りをスコア按分"}
+  ],
+  "score_weights": {"machine_iq": 0.5, "load_index": 0.5}
+}

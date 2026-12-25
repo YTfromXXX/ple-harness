@@ -1,0 +1,19 @@
+{
+  "feeders": [
+    {
+      "id": "D-qpu_cryo",
+      "name_ja": "QPU 冷凍機コンプレッサ",
+      "phases": 3,
+      "pf": 0.85,
+      "kw": 12,
+      "route": "it",
+      "extra_m": 0,
+      "category": "power",
+      "link": {
+        "field": "D",
+        "tag": "qpu_cryo",
+        "role": "heat_source"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# Sample operations for the .next front end (and the integration test). All values are provisional (仮).
+
+query PackageOverview {
+  bookRack(category: DRAMA_FILM) {
+    id
+    title
+    titlePersonaPair
+    bubbleMass
+    isProvisional
+    assets { kind path sha256 bytes detail }
+  }
+}
+
+query TitleCallBeat($i: Int!) {
+  fikuBeat(beatIndex: $i) {
+    beatIndex shape bpm bars startS lengthS titleChar subtitle kelvinA kelvinB isProvisional
+    seats { seat cell color }
+    unitySeats { seat side x y z motionKind kelvin }
+  }
+}
+
+query SignatureBadges {
+  bookRack(category: WHITEPAPER) { id title signatureStatus signerKeyIds isProvisional }
+}
+
+query RingDemo {
+  overlayRing { value label isProvisional note }
+}
+
+query RingOptIn($in: BmiTelemetryInput!) {
+  overlayRing(input: $in) { value label note }
+  bmiPresentation(input: $in, baseBpm: 98) { panelWeight massThreshold bpm storedRaw isProvisional }
+}
+
+query Luna6Ask($q: String!) {
+  luna6(query: $q) { text footer mode network noSource }
+}
+
+query ChannelDock($offline: Boolean) {
+  channelDock(offline: $offline) { channelId label theme polyhedron category doorState doorReason }
+}
+
+query ZapChannel($id: Int!, $offline: Boolean) {
+  zapChannel(channelId: $id, offline: $offline) {
+    channelId label theme polyhedron filmBeat category doorState doorReason isProvisional
+    items { id titlePersonaPair signatureStatus isProvisional }
+  }
+}
+
+subscription StreamBeats($i: Int!) {
+  streamFikuBeat(beatIndex: $i) { beatIndex shape bpm titleChar subtitle }
+}
+
+query Candy($q: String!, $mode: CandyMode) {
+  candy(query: $q, mode: $mode) { text footer mode network noSource fallbackReason }
+}

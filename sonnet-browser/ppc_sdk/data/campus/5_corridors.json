@@ -1,0 +1,88 @@
+{
+  "corridors": [
+    {
+      "id": "power_c_to_mansion",
+      "kind": "power",
+      "from": "C",
+      "to": "A",
+      "points": [
+        [
+          66,
+          10
+        ],
+        [
+          58,
+          10
+        ],
+        [
+          58,
+          12
+        ],
+        [
+          54,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "power_c_to_d",
+      "kind": "power",
+      "from": "C",
+      "to": "D",
+      "points": [
+        [
+          78,
+          16
+        ],
+        [
+          78,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "chw_d_to_mansion",
+      "kind": "chilled_water",
+      "from": "D",
+      "to": "A",
+      "points": [
+        [
+          66,
+          33
+        ],
+        [
+          60,
+          33
+        ],
+        [
+          57,
+          33
+        ],
+        [
+          57,
+          16
+        ],
+        [
+          54,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "data_qpu_bus",
+      "kind": "data",
+      "from": "C",
+      "to": "D",
+      "points": [
+        [
+          68,
+          16
+        ],
+        [
+          68,
+          26
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "IFC4",
+  "project": "PPC Campus",
+  "site": "PPC キャンパス",
+  "guid_namespace": "ppc-campus-1968",
+  "export": {
+    "wetland": true,
+    "buffer": true,
+    "zones": true,
+    "members": true,
+    "corridors": true
+  },
+  "application": "ppc_sdk"
+}

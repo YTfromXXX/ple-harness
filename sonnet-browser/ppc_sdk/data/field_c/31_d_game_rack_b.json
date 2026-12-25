@@ -1,0 +1,19 @@
+{
+  "feeders": [
+    {
+      "id": "D-game_rack_b",
+      "name_ja": "ゲームループ サーバ B",
+      "phases": 3,
+      "pf": 0.95,
+      "kw": 10,
+      "route": "it",
+      "extra_m": 6,
+      "category": "power",
+      "link": {
+        "field": "D",
+        "tag": "game_rack_b",
+        "role": "heat_source"
+      }
+    }
+  ]
+}

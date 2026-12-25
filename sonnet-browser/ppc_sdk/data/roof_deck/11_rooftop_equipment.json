@@ -1,0 +1,15 @@
+{
+  "equipment": [
+    {
+      "id": "cooling_tower",
+      "rect": [
+        14.0,
+        0.5,
+        3.2,
+        3.0
+      ],
+      "height_m": 2.5,
+      "operating_kn": 120.0
+    }
+  ]
+}

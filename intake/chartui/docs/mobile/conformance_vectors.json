@@ -1,0 +1,103 @@
+{
+ "format": "sig2-conformance/1",
+ "warning": "TEST VECTORS ONLY. The seeds are derived from public phrases and protect nothing.",
+ "canonical_json_rules": "UTF-8, object keys sorted by Unicode code point, separators ',' and ':' without spaces, non-ASCII characters written as themselves (no \\u escapes), no HTML escaping of < > &, no escaping of '/', integers and strings and null only.",
+ "luna6_chain": {
+  "genesis_prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "line_hash": "sha256 (hex) of the canonical JSON of the line without the 'hash' field",
+  "sha256_of_text": "sha256 (hex) of the UTF-8 bytes",
+  "entries": [
+   {
+    "entry": {
+     "seq": 0,
+     "ts": "2026-12-25T00:00:00Z",
+     "mode": "luna-6",
+     "query": "第7拍 山",
+     "query_sha256": "668c8cce3c1b043dbde2a9dda477bfba846b2c1eb6984e487b0b5c40650dd4ad",
+     "answer": "answer one\n[mode: luna-6 / offline-deterministic / no-api-quota-used]",
+     "answer_sha256": "1d291fb9be3827c268e6b0fb2819802424dbb1f2ab7f64505f3a0a54a6c0d44a",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "d8628cda194e17f2ebf8df4a67be9c497fae2756c43c18840684b941e0c2d8f8"
+    },
+    "canonical_json_of_line_without_hash": "{\"answer\":\"answer one\\n[mode: luna-6 / offline-deterministic / no-api-quota-used]\",\"answer_sha256\":\"1d291fb9be3827c268e6b0fb2819802424dbb1f2ab7f64505f3a0a54a6c0d44a\",\"mode\":\"luna-6\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"query\":\"第7拍 山\",\"query_sha256\":\"668c8cce3c1b043dbde2a9dda477bfba846b2c1eb6984e487b0b5c40650dd4ad\",\"seq\":0,\"ts\":\"2026-12-25T00:00:00Z\"}",
+    "file_line": "{\"answer\":\"answer one\\n[mode: luna-6 / offline-deterministic / no-api-quota-used]\",\"answer_sha256\":\"1d291fb9be3827c268e6b0fb2819802424dbb1f2ab7f64505f3a0a54a6c0d44a\",\"hash\":\"d8628cda194e17f2ebf8df4a67be9c497fae2756c43c18840684b941e0c2d8f8\",\"mode\":\"luna-6\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"query\":\"第7拍 山\",\"query_sha256\":\"668c8cce3c1b043dbde2a9dda477bfba846b2c1eb6984e487b0b5c40650dd4ad\",\"seq\":0,\"ts\":\"2026-12-25T00:00:00Z\"}"
+   },
+   {
+    "entry": {
+     "seq": 1,
+     "ts": "2026-12-25T00:00:00Z",
+     "mode": "luna-6",
+     "query": "zzzz",
+     "query_sha256": "2d6ccd34ad7af363159ed4bbe18c0e43c681f606877d9ffc96b62200720d7291",
+     "answer": "no source: 出典なし",
+     "answer_sha256": "25260e1ac7a0e7cfcd6449d47fd7f0188bb98ac6a46a3a55f0e642eed2ce9ed7",
+     "prev": "d8628cda194e17f2ebf8df4a67be9c497fae2756c43c18840684b941e0c2d8f8",
+     "hash": "7103b2580d09edb28389d76818f5ecf13885d3fc59860d735a7f7adc93b1aa66"
+    },
+    "canonical_json_of_line_without_hash": "{\"answer\":\"no source: 出典なし\",\"answer_sha256\":\"25260e1ac7a0e7cfcd6449d47fd7f0188bb98ac6a46a3a55f0e642eed2ce9ed7\",\"mode\":\"luna-6\",\"prev\":\"d8628cda194e17f2ebf8df4a67be9c497fae2756c43c18840684b941e0c2d8f8\",\"query\":\"zzzz\",\"query_sha256\":\"2d6ccd34ad7af363159ed4bbe18c0e43c681f606877d9ffc96b62200720d7291\",\"seq\":1,\"ts\":\"2026-12-25T00:00:00Z\"}",
+    "file_line": "{\"answer\":\"no source: 出典なし\",\"answer_sha256\":\"25260e1ac7a0e7cfcd6449d47fd7f0188bb98ac6a46a3a55f0e642eed2ce9ed7\",\"hash\":\"7103b2580d09edb28389d76818f5ecf13885d3fc59860d735a7f7adc93b1aa66\",\"mode\":\"luna-6\",\"prev\":\"d8628cda194e17f2ebf8df4a67be9c497fae2756c43c18840684b941e0c2d8f8\",\"query\":\"zzzz\",\"query_sha256\":\"2d6ccd34ad7af363159ed4bbe18c0e43c681f606877d9ffc96b62200720d7291\",\"seq\":1,\"ts\":\"2026-12-25T00:00:00Z\"}"
+   },
+   {
+    "entry": {
+     "seq": 2,
+     "ts": "2026-12-25T00:00:00Z",
+     "mode": "luna-6",
+     "query": "<tag> & \"quote\" / slash",
+     "query_sha256": "d67d3d48773beec797416df28963332b57c6f584a2bdd172a4d5c73fa0507af4",
+     "answer": "ok",
+     "answer_sha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+     "prev": "7103b2580d09edb28389d76818f5ecf13885d3fc59860d735a7f7adc93b1aa66",
+     "hash": "0cc2d110b1c06bdb8bbf605c486ec7e1564b1a35655fbb079904a2228c34a6d0"
+    },
+    "canonical_json_of_line_without_hash": "{\"answer\":\"ok\",\"answer_sha256\":\"2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df\",\"mode\":\"luna-6\",\"prev\":\"7103b2580d09edb28389d76818f5ecf13885d3fc59860d735a7f7adc93b1aa66\",\"query\":\"<tag> & \\\"quote\\\" / slash\",\"query_sha256\":\"d67d3d48773beec797416df28963332b57c6f584a2bdd172a4d5c73fa0507af4\",\"seq\":2,\"ts\":\"2026-12-25T00:00:00Z\"}",
+    "file_line": "{\"answer\":\"ok\",\"answer_sha256\":\"2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df\",\"hash\":\"0cc2d110b1c06bdb8bbf605c486ec7e1564b1a35655fbb079904a2228c34a6d0\",\"mode\":\"luna-6\",\"prev\":\"7103b2580d09edb28389d76818f5ecf13885d3fc59860d735a7f7adc93b1aa66\",\"query\":\"<tag> & \\\"quote\\\" / slash\",\"query_sha256\":\"d67d3d48773beec797416df28963332b57c6f584a2bdd172a4d5c73fa0507af4\",\"seq\":2,\"ts\":\"2026-12-25T00:00:00Z\"}"
+   }
+  ]
+ },
+ "paper_signature": {
+  "domain_prefix_utf8": "genesis-mesh/paper/1\n",
+  "digest": "sha256(domain_prefix + text) as lowercase hex",
+  "signed_message": "domain_prefix + digest_hex (UTF-8 bytes); Ed25519 signature over those bytes",
+  "sigma_format": "<prefix>:<public key b64>:<signature b64>; b64 = base64url (alphabet - and _) without = padding; Ed25519 public key 32 bytes, signature 64 bytes",
+  "sigma_prefix": "s2",
+  "text": "conformance text 日本語 ✓\nsecond line",
+  "digest_hex": "ef56a6d9cd01562ee59ae5c72bfce3eccf4188a4409f8dd420e9a2c2e42f32e1",
+  "signatures": [
+   "s2:7AdXjihB4khbGPVAAOFq5e7Ki5arKckSOTjniAPbL6I:U-_sx2TKt7ldR62tBrXwmArbrmj-1oeBiC_naSS-OcKKI1qLViVcKVcTcaG2aV1PzJKzYDI3YHvNyoDBPbhkCg",
+   "s2:pe1b4orWamU64Duu8kcXOsP7w3KBsUVmZZkPBKw0AuE:d0mOHhlu0Y36G8FE66rYcrLhnDLdDMpZH3Q-O67NY1dZSPLxirmlS6fhsThgLFR4xRHZE06lSGV7AZA9zOzBCA"
+  ],
+  "public_keys_b64": [
+   "7AdXjihB4khbGPVAAOFq5e7Ki5arKckSOTjniAPbL6I",
+   "pe1b4orWamU64Duu8kcXOsP7w3KBsUVmZZkPBKw0AuE"
+  ],
+  "key_ids": [
+   "be26b3079ff3e743",
+   "5c6f2095622e194f"
+  ],
+  "expected": {
+   "valid_distinct_signers": 2,
+   "status": "dual_signed"
+  },
+  "tampered_text": "conformance text 日本語 ✓\nsecond linex",
+  "expected_after_tamper": {
+   "valid_distinct_signers": 0,
+   "status": "draft"
+  }
+ },
+ "handover": {
+  "domain_prefix_utf8": "genesis-mesh/handover/1\n",
+  "role": "white-paper-frame",
+  "from_pub_b64": "7AdXjihB4khbGPVAAOFq5e7Ki5arKckSOTjniAPbL6I",
+  "to_pub_b64": "pe1b4orWamU64Duu8kcXOsP7w3KBsUVmZZkPBKw0AuE",
+  "note": "to the next holder",
+  "message_canonical_body": "{\"from\":\"7AdXjihB4khbGPVAAOFq5e7Ki5arKckSOTjniAPbL6I\",\"note\":\"to the next holder\",\"role\":\"white-paper-frame\",\"to\":\"pe1b4orWamU64Duu8kcXOsP7w3KBsUVmZZkPBKw0AuE\"}",
+  "sig_old": "s2:7AdXjihB4khbGPVAAOFq5e7Ki5arKckSOTjniAPbL6I:hF2oJ9etWtxkbJUWUyeQEstc7QwfYA8LfDl-Cd2FHli9f4EGwv-Y0Vjdu88nMS8tcFQlEHCraqABLddJIbCNAQ",
+  "sig_new": "s2:pe1b4orWamU64Duu8kcXOsP7w3KBsUVmZZkPBKw0AuE:TtMMew_eQtxNx7lXwScZu-vtHAjhO0Gu4ol1UOHmjh852ysZ_54inscbjAy9_RweFAFf9jQjuqqAJ0ED0FAGDw",
+  "expected_valid": true,
+  "rejects": [
+   "the same signature in both slots",
+   "a changed note",
+   "from == to"
+  ]
+ }
+}

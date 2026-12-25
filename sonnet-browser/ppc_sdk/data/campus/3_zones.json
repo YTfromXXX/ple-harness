@@ -1,0 +1,63 @@
+{
+  "zones": [
+    {
+      "field": "B",
+      "name": "PPCマンション敷地",
+      "rect": [
+        0,
+        0,
+        60,
+        40
+      ],
+      "kind": "site"
+    },
+    {
+      "field": "A",
+      "name": "PPCマンション",
+      "rect": [
+        36,
+        6,
+        18,
+        12
+      ],
+      "kind": "building",
+      "height_m": 32
+    },
+    {
+      "field": "B",
+      "name": "別棟",
+      "rect": [
+        31,
+        27,
+        11,
+        8
+      ],
+      "kind": "building",
+      "height_m": 4
+    },
+    {
+      "field": "C",
+      "name": "PPC 配電室 MSB-1",
+      "rect": [
+        66,
+        4,
+        24,
+        12
+      ],
+      "kind": "building",
+      "height_m": 4.5
+    },
+    {
+      "field": "D",
+      "name": "PPC 冷却プラント",
+      "rect": [
+        66,
+        26,
+        24,
+        14
+      ],
+      "kind": "building",
+      "height_m": 5
+    }
+  ]
+}

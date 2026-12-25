@@ -1,0 +1,39 @@
+# letter rack subgraph: a side-by-side run of luna-6 and the candy route on the same query, per colour letter (S | R | B | P).
+# Stand-alone file that also merges into the main schema (python_vm_api/schema_merge.py): every type here starts with "Letter", every Query field with "letter",
+# and shared types (BookCategory, ChannelDoorState, SignatureVerification, FikuNodeCoord, ...) are NOT redefined here: apollo_book_rack.graphql owns them.
+# Rules: every number is a single wall-clock measurement on one machine and is isProvisional; no winner is declared and no score is computed.
+
+"One route's result."
+type LetterRoute {
+  route: String!                 # LUNA6 | CANDY
+  mode: String!                  # "luna-6" or "provider" (what really answered)
+  fallbackReason: String         # candy only: why luna-6 answered instead
+  text: String!
+  chars: Int!                    # characters of text
+  elapsedMs: Int!                # wall-clock milliseconds for this route, measured while both ran
+  hasSourceHash: Boolean!        # true when the answer is backed by a project source line
+  sourceHash: String             # sha256 of the answer text when hasSourceHash, else null (the hash of the answer, not a citation)
+}
+
+"One proposed command. Never executed by the server: it is data for the owner to read."
+type LetterPlannedCommand {
+  step: Int!
+  command: String!               # ^(zap|compile|deploy|morph|sync|emerge) [A-Za-z0-9_ .-]{0,40}$
+  executed: Boolean!             # always false
+}
+
+type LetterBenchmarkResult {
+  query: String!
+  colorLetter: String!           # S | R | B | P
+  luna6: LetterRoute!
+  candy: LetterRoute!
+  simulationPlan: [LetterPlannedCommand!]!   # from PLAN: lines of a provider answer; empty otherwise. Simulation only.
+  isProvisional: Boolean!        # always true
+  note: String!
+}
+
+type Query {
+  letterBenchmark(query: String!, colorLetter: String!): LetterBenchmarkResult!
+  "The same query for all four letters, in the order S, R, B, P."
+  letterBenchmarkAll(query: String!): [LetterBenchmarkResult!]!
+}

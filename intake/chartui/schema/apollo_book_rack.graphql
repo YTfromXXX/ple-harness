@@ -1,0 +1,252 @@
+"""
+BOOK rack subgraph (design; no Apollo server is run from this repository).
+Resolvers are served by python_vm_api/vm_bridge.py through a whitelist of deterministic functions.
+Every measured or tuned number carries a provisional flag; nothing here is a score or a claim about quality.
+"""
+
+enum BookCategory {
+  GOSPEL        # good examples that passed a tradition's own lens (none are stored yet)
+  APOCALYPSE    # apocalyptic-genre texts, counted as good examples (none are stored yet)
+  WHITEPAPER    # papers with the two-signer rule
+  DRAMA_FILM    # plays, film concept, title-call notes and data
+}
+
+"UNSIGNED: no valid signature. PROVISIONAL: one valid signer. DUAL_SIGNED: two or more distinct valid signers (same rule as tools/whitepaper_cli.py verify)."
+enum SignatureVerification {
+  UNSIGNED
+  PROVISIONAL
+  DUAL_SIGNED
+  NOT_APPLICABLE   # items that are not papers
+}
+
+enum ChannelDoorState {
+  AVAILABLE         # items present, nothing blocks entry
+  NO_ENTRY          # a gate is closed (channel 17 opens only when the white paper is DUAL_SIGNED)
+  DO_NOT_DISTURB    # a paper there has exactly one valid signature: a ceremony is in progress, an edit would void it
+  ZZZ               # the BOOK category holds no items yet (asleep); also luna-6's idle state
+}
+
+type SilhouetteRatio {
+  a: Float!                  # mass of silhouette A (Luna side, herb seats)
+  b: Float!                  # mass of silhouette B (Lenia Fairy side, flower seats)
+  unsidedShare: Float!       # share of mass spoken by seats that belong to neither (e.g. the researchers)
+}
+
+type FikuNodeCoord {
+  seat: String!
+  cell: String!              # gridnode/1 cell id, ^[GL]_[0-7]_[0-5]$ ; ルナ = L_3_2, レニア・フェアリー = G_6_4 never move
+  x: Int!
+  y: Int!
+  color: String!             # S | R | B | P
+}
+
+type BookAsset {
+  kind: String!              # DECK_PPTX | MIDI_STANDARD | MIDI_OPTION | MIDI_ALL | UNITY_JSON | COORDS_JSON
+  path: String!
+  sha256: String!            # of the file as it is on disk when the query runs
+  bytes: Int!
+  detail: String!
+}
+
+type UnitySeat {
+  seat: String!
+  side: String!              # A | B
+  x: Float!                  # metres, left-handed
+  y: Float!
+  z: Float!
+  motionKind: String!        # float_sine (A) | beat_pulse (B)
+  kelvin: Int!
+}
+
+type OverlayRing {
+  value: Float!              # multi-exposure blend ratio 0..1
+  label: String!             # "DEMO" unless the viewer opted in
+  isProvisional: Boolean!
+  note: String!
+}
+
+type BookRackItem {
+  id: ID!
+  category: BookCategory!
+  title: String!
+  "Normalised key '(title) : (persona count)'."
+  titlePersonaPair: String!
+  "Relative bubble mass from manga_mass.py. Null when the item has no bubbles (e.g. a paper): no 0.0 is invented."
+  bubbleMass: Float
+  isProvisional: Boolean!    # always true until real panel layouts replace the line-length stand-in
+  provisionalNote: String!
+  silhouetteRatio: SilhouetteRatio
+  fikuGridCoords: [FikuNodeCoord!]!
+  signatureStatus: SignatureVerification!
+  "Public key ids (16 hex) of the distinct valid signers; empty when unsigned. Never a private key."
+  signerKeyIds: [String!]!
+  sourcePath: String!
+  assets: [BookAsset!]!
+}
+
+type FikuBeatFrame {
+  beatIndex: Int!            # 1..7
+  shape: String!             # LINE CIRCLE CROSS TRIANGLE SPIRAL KNOT MOUNTAIN
+  bpm: Int!                  # 90 -> 140 ramp (proposal)
+  bars: Int!
+  startS: Float!
+  lengthS: Float!
+  seats: [FikuNodeCoord!]!
+  titleChar: String
+  subtitle: String
+  kelvinA: Int!
+  kelvinB: Int!
+  unitySeats: [UnitySeat!]!
+  isProvisional: Boolean!
+}
+
+input BmiTelemetryInput {
+  consent: Boolean!                  # must be true; the default experience works without any biosignal
+  gazeDwellPanelMs: Int              # time looking at the panel view
+  gazeDwellTextMs: Int               # time looking at the script text view
+  alphaPower: Float                  # band power as plain non-negative numbers; they are never interpreted as a mental state
+  betaPower: Float
+  thetaPower: Float
+  hrvRmssdMs: Float
+}
+
+type Luna6Answer {
+  text: String!              # the full offline answer; always ends with the luna-6 footer line
+  footer: String!
+  mode: String!              # "luna-6", or "provider" only for a candy answer that really came from the provider route
+  network: Boolean!          # false for luna-6; true only for a provider answer
+  noSource: Boolean!         # true when nothing in the project's files matched (always true for a provider answer: no project source)
+  fallbackReason: String     # candy only: why the answer is luna-6 although a provider was wanted or possible; never contains a provider's own error text
+}
+
+"How candy picks its route. AUTO tries the provider only when the server has a key, and falls back to luna-6 on any failure."
+enum CandyMode {
+  AUTO
+  OFFLINE
+  PROVIDER
+}
+
+type ChannelSummary {
+  channelId: Int!
+  label: String!
+  theme: String!
+  polyhedron: String!
+  category: BookCategory!
+  doorState: ChannelDoorState!
+  doorReason: String!
+}
+
+type ChannelFrame {
+  channelId: Int!
+  label: String!
+  theme: String!
+  polyhedron: String!
+  filmBeat: Int!
+  category: BookCategory!
+  doorState: ChannelDoorState!
+  doorReason: String!
+  "Empty unless the door is AVAILABLE or DO_NOT_DISTURB: a closed or sleeping channel shows nothing."
+  items: [BookRackItem!]!
+  isProvisional: Boolean!
+}
+
+type BmiPresentation {
+  panelWeight: Float!                # 0..1, share of visual weight given to the panel view (from gaze dwell only)
+  massThreshold: Float!              # clamped around the provisional 0.15
+  bpm: Int!                          # clamped to 90..140
+  isProvisional: Boolean!
+  provisionalNote: String!
+  storedRaw: Boolean!                # always false
+}
+
+"Simulated driving state of the car-navigation core (mobile/nav_core). There is no real vehicle data."
+enum NavState {
+  PARKED
+  DRIVING
+}
+
+"One 20 Hz replay frame (50 ms grid, at most 300 frames = 15 s). Integers only."
+type NavFrame {
+  tMs: Int!
+  xMm: Int!
+  yMm: Int!
+  speedMmps: Int!
+  state: NavState!
+  channelId: Int!            # 1..19, the film-skeleton channel being shown
+  cell: String!              # ^[GL]_[0-7]_[0-5]$ ; Luna L_3_2 and Lenia Fairy G_6_4 never move
+  color: String!             # S | R | B | P
+}
+
+"A frame as logged: the frame plus the lock after it, any short voice cue, and the hash-chain link."
+type NavEntry {
+  seq: Int!
+  tMs: Int!
+  xMm: Int!
+  yMm: Int!
+  speedMmps: Int!
+  state: NavState!
+  channelId: Int!
+  cell: String!
+  color: String!
+  doorState: ChannelDoorState!   # DO_NOT_DISTURB while driving, AVAILABLE once stopped for 1 s
+  isProvisional: Boolean!        # always true for simulated, unsigned data
+  cue: String
+  prev: String!
+  hash: String!
+}
+
+"The .receipt document. Never signed and never claims real GPS, CAN or certification."
+type NavReceipt {
+  format: String!
+  replayContract: String!
+  source: String!
+  realGps: Boolean!              # always false
+  realCanBus: Boolean!           # always false
+  carplayCertified: Boolean!     # always false
+  rateHz: Int!
+  frames: Int!
+  durationMs: Int!
+  head: String!
+  signatureStatus: String!       # UNSIGNED
+  isProvisional: Boolean!        # always true
+  entries: [NavEntry!]!
+}
+
+"Projection of the 8x6 grid for the Sig2 front-end channel display. Only colour letters and hashed ids leave the cassette, never raw labels."
+type MatrixProjection {
+  channelId: Int!
+  doorState: ChannelDoorState!
+  game: String!                  # SPIRAL_FAIRY | FAIRY_LIFE_GAME
+  cell: String!
+  color: String!                 # S | R | B | P of the node at `cell`; a cell the cassette does not declare is an error, never guessed
+  strHash: String!
+  matrix: [[String]!]!           # 6 rows (y 0..5) x 8 columns (x 0..7): the display token for the node's letter, or null where the cassette declares no node
+  isProvisional: Boolean!        # always true
+  note: String!
+}
+
+input ColorMapEntryInput {
+  letter: String!                # S | R | B | P
+  token: String!                 # display token, e.g. a hex colour or a style name
+}
+
+type Query {
+  bookRack(category: BookCategory, minMass: Float): [BookRackItem!]!
+  fikuBeat(beatIndex: Int!): FikuBeatFrame!
+  bmiPresentation(input: BmiTelemetryInput!, baseBpm: Int = 90): BmiPresentation!
+  overlayRing(input: BmiTelemetryInput): OverlayRing!
+  "Offline, deterministic answer from the project's own files (no network, no key, no paid model)."
+  luna6(query: String!): Luna6Answer!
+  "Optional provider route with luna-6 as fallback. A provider answer ends with [mode: provider / not verified / PROVISIONAL] and never changes a signature status or a door state."
+  candy(query: String!, mode: CandyMode = AUTO): Luna6Answer!
+  "Zap to channel 1..19. With offline = true (luna-6) the door reads only ZZZ or AVAILABLE, but a closed gate still reads NO_ENTRY."
+  zapChannel(channelId: Int!, offline: Boolean = false): ChannelFrame!
+  channelDock(offline: Boolean = false): [ChannelSummary!]!
+  "Grid projection for a channel and a nav-core cell, drawn from the cassette's private matrix. Offline; unsigned data stays isProvisional."
+  matrixProjection(channelId: Int!, cell: String!, colorMap: [ColorMapEntryInput!]): MatrixProjection!
+}
+
+type Subscription {
+  "Frames for beat `beatIndex` and onward, in order (design: the transport is the gateway's concern)."
+  streamFikuBeat(beatIndex: Int!): FikuBeatFrame!
+}

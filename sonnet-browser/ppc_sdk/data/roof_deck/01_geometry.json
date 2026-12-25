@@ -1,0 +1,10 @@
+{
+  "size_m": [
+    18,
+    12
+  ],
+  "bay_m": 6,
+  "bays_x": 3,
+  "bays_y": 2,
+  "joist_direction": "x"
+}

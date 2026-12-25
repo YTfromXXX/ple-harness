@@ -1,0 +1,7 @@
+{
+  "id": "solo", "name_ja": "パターン1：ソロ稼働", "hours": 2.5, "budget_jpy": [3500, 3500], "total_pay_jpy": 3500,
+  "members": [
+    {"id": "solo", "role_ja": "ソロ・オペレーター", "area_ja": "練習場 平坦部", "machine_iq": 108, "load_index": 23.5,
+     "coef": 1.0, "balls": 1200, "pay_given_jpy": 3500}
+  ]
+}

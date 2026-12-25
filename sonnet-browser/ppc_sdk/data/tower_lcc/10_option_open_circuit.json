@@ -1,0 +1,38 @@
+{
+  "id": "open_circuit",
+  "name_ja": "開放式（誘引通風）",
+  "capex_jpy": 9000000,
+  "install_jpy": 2000000,
+  "fan_kw": 30.0,
+  "spray_pump_kw": 0.0,
+  "approach_k": 4.0,
+  "cycles": 4.0,
+  "dry_below_wb_c": null,
+  "maintenance_h_per_year": 90,
+  "components": [
+    {
+      "item": "fan motor",
+      "years": [
+        10,
+        20
+      ],
+      "jpy": 400000
+    },
+    {
+      "item": "fill",
+      "years": [
+        12
+      ],
+      "jpy": 1500000
+    },
+    {
+      "item": "drift eliminators",
+      "years": [
+        8,
+        16,
+        24
+      ],
+      "jpy": 300000
+    }
+  ]
+}

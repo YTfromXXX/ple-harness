@@ -1,0 +1,22 @@
+{
+  "schema": "ppcinput/1",
+  "source": {"device": "file", "note_ja": "本日の IQ Par 広告と QPU Pop Pass の内容を入力化したサンプル"},
+  "iqpar": {
+    "pattern": "team4_2h",
+    "scorecard": [
+      {"hole": 1, "field": "structure", "task_ja": "屋根デッキの断面選定", "par": 4, "strokes": 3},
+      {"hole": 2, "field": "civil", "task_ja": "湿地バッファの配置確認", "par": 5, "strokes": 5},
+      {"hole": 3, "field": "electrical", "task_ja": "幹線の電圧降下", "par": 4, "strokes": 2},
+      {"hole": 4, "field": "mechanical", "task_ja": "冷却塔の25年コスト", "par": 5, "strokes": 6}
+    ]
+  },
+  "qpu_pass": {
+    "round": 1,
+    "seats": [
+      {"seat": "A", "backend": "ibm_marrakesh", "status": "verify"},
+      {"seat": "B", "backend": "ibm_sherbrooke", "status": "verify"},
+      {"seat": "C", "backend": "ibm_brisbane", "status": "verify"},
+      {"seat": "D", "backend": "ibm_kyoto", "status": "verify", "game_qubits": 156}
+    ]
+  }
+}

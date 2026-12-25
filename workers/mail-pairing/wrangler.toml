@@ -1,0 +1,7 @@
+# Not deployed from here. No account id, no secret. The HMAC key is a Worker secret you set yourself:  wrangler secret put HANDSHAKE_HMAC_KEY
+name = "mail-pairing"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+HANDSHAKE_URL = "https://cure-api.com/handshake"

@@ -1,0 +1,19 @@
+{
+  "feeders": [
+    {
+      "id": "D-chiller_2",
+      "name_ja": "冷凍機 2",
+      "phases": 3,
+      "pf": 0.88,
+      "kw": 110,
+      "route": "plant",
+      "extra_m": 4,
+      "category": "power",
+      "link": {
+        "field": "D",
+        "tag": "chiller_2",
+        "role": "cooling_equipment"
+      }
+    }
+  ]
+}
