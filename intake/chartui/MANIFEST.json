@@ -3,6 +3,7 @@
   "docs/mobile/README.md": "18ca883bcfa56f7812588471d648c47645d5c451a8b1e2e22e314aa89e3fd02b",
   "docs/mobile/automotive_design.md": "412898f136db38ebab215ad743c41f77d6550bfab767f33a8c514ec2f1797379",
   "docs/mobile/conformance_vectors.json": "32be678ed5678aaf5b58266b6782a2343b6e56ca5d8dc28aa72effa79cfe805d",
+  "docs/mobile/dock_demo.svg": "f61184e17c3d13b96e9caea26ab8b86dbbfb640e58ec001bf5302569c4295efc",
   "frontend_next_spec/README.md": "c1828f703decaa860097892efe31cb5f32e93ed6a14d29ac00edfec5ba848921",
   "frontend_next_spec/package-lock.json": "c41a0ba8b8acf046b5b9b2a6df4df3cd94044d1cadb6f0ba8ac111ee51ba07d2",
   "frontend_next_spec/package.json": "4f54bfb265ecc7a69f40e6e93560520571ad8610e8e379cdc1898570a96da39b",
@@ -29,6 +30,6 @@
   "schema/letter_rack.graphql": "b21fa7ffd8cd7908c1ccda0913541389c66a4f937b7d3e5b202fb06d333df079"
  },
  "format": "intake/1",
- "source_commit": "a8f86acacf08d5db2e232f055c4a825f3d8ee1fc",
+ "source_commit": "2d79f8575233ff1865bb83654da3c3d58db22964",
  "source_repo": "YTfromXXX/ChartUI"
 }

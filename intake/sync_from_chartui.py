@@ -23,6 +23,7 @@ WANT = [  # (source path or directory in ChartUI, relative to its root)
     "docs/mobile/conformance_vectors.json",
     "docs/mobile/README.md",
     "docs/mobile/automotive_design.md",
+    "docs/mobile/dock_demo.svg",
     "frontend_next_spec",
 ]
 SKIP_PARTS = {"node_modules", ".git", ".next", "keys", "local", "local_memory", "chartui_local", "__pycache__"}

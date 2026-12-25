@@ -1,4 +1,4 @@
-# sonnet-browse-App: dependency check (done 2026-12-27 in a scratch copy; nothing in this repository was changed)
+# sonnet-browse-App: dependency check (2026-12-27). UPDATE: the recommended change below has now been APPLIED to this repository (yarn, Next 16.5.3, React 19.3.1, eslint 9, route groups `(site)` / `(monitor)`, the layer through the `@chartui/*` alias); `yarn audit` reports 0 vulnerabilities, `yarn build` and `yarn lint` pass; see `docs/monitor-options.md` for the CSS isolation. `bootstrap` warns about an optional peer (@popperjs/core): only its CSS is used, not its JavaScript.
 
 Question: can the ChartUI TypeScript layer (`intake/chartui/frontend_next_spec`) live inside this Next.js app?
 
